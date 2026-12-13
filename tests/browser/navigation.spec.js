@@ -89,7 +89,7 @@ test("Home and About have consistent actions and the shared footer", async ({
   await expect(footer).toContainText("© 2026 DSA Labs");
   await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
-    "https://github.com/yvdyash/dsalab",
+    "https://github.com/yvdyash/dsalabs",
   );
   await footer.getByRole("link", { name: "About us" }).click();
 
