@@ -61,7 +61,7 @@ test("Home and the DP guide reach Factorial at phone width", async ({
     ),
   ).toBeLessThanOrEqual(1);
   await page.getByRole("button", { name: "Navigation menu" }).click();
-  const drawer = page.getByRole("dialog", { name: "DSA Lab" });
+  const drawer = page.getByRole("dialog", { name: "DSA Labs" });
   await expect(drawer.locator('[aria-current="page"]')).toHaveText("Fibonacci");
 });
 

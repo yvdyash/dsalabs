@@ -1,4 +1,4 @@
-# DSA Lab technical design
+# DSA Labs technical design
 
 ## 1. Feature inventory
 
@@ -32,7 +32,7 @@ The home page lists Trees, Sequences & Lists, and Dynamic Programming on the roa
 
 ## 2. Frontend-only architecture
 
-DSA Lab is a single-page application written in HTML, CSS, and vanilla JavaScript using native ES modules. The static host serves the page, modules, styles, source templates, and bundled binary assets. The browser computes reference traces, runs code, renders graphs, and stores UI state. The project has no application server, compiler API, database, bundler, or frontend build step.
+DSA Labs is a single-page application written in HTML, CSS, and vanilla JavaScript using native ES modules. The static host serves the page, modules, styles, source templates, and bundled binary assets. The browser computes reference traces, runs code, renders graphs, and stores UI state. The project has no application server, compiler API, database, bundler, or frontend build step.
 
 ```mermaid
 flowchart TD

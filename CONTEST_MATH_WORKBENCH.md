@@ -1,4 +1,4 @@
-# DSA Lab · Contest Math Workbench
+# DSA Labs · Contest Math Workbench
 
 **Status** Math Concepts ships with Modular Arithmetic and the subtraction game. Prime sieves, factorization, CRT, combinatorics, Nim, and Sprague–Grundy remain planned. The lessons run locally in JavaScript. Optional modular inverse examples open in the Playground.
 

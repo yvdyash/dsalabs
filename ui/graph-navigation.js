@@ -10,8 +10,8 @@ export const graphRoutes = {
 };
 
 const labels = {
-  home: "DSA Lab",
-  about: "About DSA Lab",
+  home: "DSA Labs",
+  about: "About DSA Labs",
   math: "Math Concepts",
   dp: "Dynamic Programming",
   graphs: "Graphs",

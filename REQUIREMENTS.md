@@ -1,4 +1,4 @@
-# DSA Lab · Product requirements
+# DSA Labs · Product requirements
 
 **Status** Product requirements for the Graphs and Playground experience. The MVP includes the Graphs guide, Graph Visualizer, and Playground. Trees, Sequences & Lists, and Dynamic Programming remain planned. See the [technical design](TECHNICAL_DESIGN.md) for the current implementation.
 

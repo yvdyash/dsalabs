@@ -3,7 +3,7 @@ import {
   mountSiteMenu,
   parseRoute,
   updateGraphNavigation,
-} from "./ui/graph-navigation.js?v=10";
+} from "./ui/graph-navigation.js?v=11";
 import { fillIcons } from "./ui/icons.js";
 import { visualizer } from "./ui/visualizer.js?v=3";
 import { playground } from "./playground/index.js?v=8";
@@ -25,7 +25,7 @@ const pages = {
   dp: ["dpView", "Dynamic Programming"],
   math: ["mathView", "Math Concepts"],
   home: ["homeView", "Learn algorithms visually"],
-  about: ["aboutView", "About DSA Lab"],
+  about: ["aboutView", "About DSA Labs"],
   graphs: ["guideView", "Graphs guide"],
   visualizer: ["graphView", "Graph Visualizer"],
   playground: ["codeView", "Playground"],
@@ -78,7 +78,7 @@ function route() {
     topic,
     fromGraphs ? graphReturnHash : undefined,
   );
-  document.title = (topic?.title ?? pages[page][1]) + " · DSA Lab";
+  document.title = (topic?.title ?? pages[page][1]) + " · DSA Labs";
   window.scrollTo(0, 0);
   previous = page;
   previousHash = hash;

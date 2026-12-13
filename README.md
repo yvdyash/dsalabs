@@ -1,12 +1,12 @@
-# DSA Lab
+# DSA Labs
 
-DSA Lab is a static learning workspace for data structures, algorithms, and competitive programming. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
+DSA Labs is a static learning workspace for data structures, algorithms, and competitive programming. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    Host["Static host"] --> App["DSA Lab in the browser"]
+    Host["Static host"] --> App["DSA Labs in the browser"]
     App --> Graph["Graph Visualizer: JavaScript reference traces"]
     App --> Math["Math Concepts: calculations and interactive views"]
     App --> Playground["Playground: editable code and input"]

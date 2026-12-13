@@ -9,7 +9,7 @@ const pages = [
   ["#math", "Math Concepts"],
   ["#math/modular", "Modular Arithmetic"],
   ["#math/games", "Game Theory"],
-  ["#about", "About DSA Lab"],
+  ["#about", "About DSA Labs"],
 ];
 
 for (const width of [360, 768, 1440]) {
@@ -58,7 +58,7 @@ test("home preview, drawer, and breadcrumbs agree with the active page", async (
     page.getByRole("heading", { name: "Graphs", level: 1 }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Navigation menu" }).click();
-  const drawer = page.getByRole("dialog", { name: "DSA Lab" });
+  const drawer = page.getByRole("dialog", { name: "DSA Labs" });
   await drawer.getByRole("link", { name: "Modular Arithmetic" }).click();
   await expect(drawer).toBeHidden();
   await expect(breadcrumb.locator('a[aria-current="page"]')).toHaveText(
@@ -86,7 +86,7 @@ test("Home and About have consistent actions and the shared footer", async ({
   await expect(math).toHaveAttribute("href", "#math");
 
   const footer = page.getByRole("contentinfo");
-  await expect(footer).toContainText("© 2026 DSA Lab");
+  await expect(footer).toContainText("© 2026 DSA Labs");
   await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
     "https://github.com/yvdyash/dsalab",
