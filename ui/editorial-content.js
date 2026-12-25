@@ -1,3 +1,4 @@
+import { reasoning } from "../learning/graph-reasoning.js";
 import { problems, problemUrl } from "../content/problems.js";
 import { details } from "../content/editorial-details.js?v=2";
 import { presets } from "../graph/presets.js";
@@ -7,12 +8,13 @@ import { notes } from "./editorials.js";
 export function editorialContent(id) {
   const [question, steps, why, cost] = notes[id];
   const [recognize, invariant, example, pitfalls] = details[id];
+  const [intuition, counting] = reasoning[id];
   const fixture = presets[catalog[id][3]];
   const problem = problems[id];
-  return `<h3>${question}</h3><p>${recognize}</p>
-    <h3>Algorithm and invariant</h3><p>${steps}</p><p>${invariant}</p>
+  return `<h3>${question}</h3><p>${recognize}</p><p>${intuition}</p>
+    <h3>Algorithm and invariant</h3><p>${steps}</p><p>An <strong>invariant</strong> is a fact that stays true as the algorithm advances. Check this one as you step through the example.</p><p>${invariant}</p>
     <h3>Why it works</h3><p>${why}</p>
-    <h3>Complexity</h3><p>${cost}</p>
+    <h3>Complexity</h3><p>${cost}</p><p>V counts vertices and E counts edges. ${counting}</p><p>These bounds describe the contest algorithm. The visualizer also records snapshots so you can rewind.</p>
     <h3>Worked example</h3><p>${example}</p>
     <details><summary>Show example input</summary><pre>${fixture.text}</pre></details>
     <button id="loadEditorialExample">Load worked example</button>

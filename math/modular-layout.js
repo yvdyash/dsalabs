@@ -5,6 +5,7 @@ export const modularLayout = `
     <div>
       <h1>Modular Arithmetic</h1>
       <p>Count huge answers without storing huge numbers. Learn what you can do with remainders and how to handle division in contest code.</p>
+      <p>Start small. With 17 objects in groups of 7, two groups are full and 3 objects remain. We write 17 = 2 × 7 + 3, or 17 mod 7 = 3. A contest might ask for just this last number. For example, adding one more item doubles the number of subsets because each old selection can include the new item or leave it out. Starting with one empty selection, 100 items give 100 doublings.</p>
     </div>
     <div class="modular-example" aria-label="Example of a large contest answer">
       <span>Choose any subset of 100 items</span>

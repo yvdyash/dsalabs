@@ -5,11 +5,13 @@
 | Area | Implemented features |
 | --- | --- |
 | Home and navigation | Interactive BFS preview, links to learning modules, About page, navigation drawer, topic breadcrumbs, and hash links to individual lessons and examples. |
+| Learning aids | Shared definitions and retryable questions across the catalog, plus worked pseudocode for the introductory simulations. |
+| Dynamic Programming | All four lessons show recursion, memoization and tabulation in code. Fibonacci and Stairs animate all three. Factorial animates recursion and tabulation. Frog 1 animates memoization and tabulation. The code dialog highlights the memoization additions. Stairs and Frog 1 also have route and table animations. |
 | Graphs guide | Directed and undirected graphs, weights, paths, cycles, DAGs, edge lists, and adjacency lists. Nine practice cards link to CSES or LeetCode and provide a suggested approach and a runnable visual example. |
 | Graph input | Nine presets and a custom edge-list editor with line numbers. Choose directed or undirected edges, weighted or unweighted input, and 0- or 1-based vertex labels. Apply or discard edits, collapse the panel, and load a compatible example when the selected algorithm rejects the current graph. |
 | Graph visualization | Nine algorithms, a source and optional target for the four single-source searches, edge weights and direction arrows, node and edge highlighting, zoom, drag-to-pan, fit-to-view, an execution-state inspector, and a step transcript. Playback supports play/pause, previous/next, restart, timeline scrubbing, and four speeds from 0.5× to 4×. |
 | Editorials and practice | Each graph algorithm has an editorial with its invariant, reasoning, complexity, worked example, and common contest pitfalls. Open an example or jump to a decision in the visualizer. The **Break the claim** exercise lets the learner change one edge weight and replay a counterexample to stopping Dijkstra at first discovery. |
-| Code Playground | Editable C++17, Java 17, and Python 3 source, editable standard input, standard output, error output, and run status. Browse graph and modular arithmetic starters, carry the applied graph and its parameters over from the visualizer, reset the current starter, open a local source file, resume a local draft, or cancel a run. Mobile layouts expose Code, Input, and Output tabs. |
+| Code Playground | Editable C++17, Java 17, and Python 3 source, editable standard input, standard output, error output, and run status. Browse graph, DP, algorithm and modular arithmetic starters, carry the applied graph and its parameters over from the visualizer, reset the current starter, open a local source file, resume a local draft, or cancel a run. Mobile layouts expose Code, Input, and Output tabs. |
 | Code replay | **Run & Visualize** captures trace events emitted by graph starters and replays them in a dialog. Reopen the last replay, view its transcript and output, and compare the recorded decisions with the reference trace to find the first difference. |
 | Modular Arithmetic | Formula guide, worked example on counting pairs, custom linear congruences and presets, interactive multiplication map, solution and inverse results, and step-by-step Extended Euclid and Fermat traces. Three Playground examples cover a contest prime, a composite modulus, and a case without an inverse. |
 | Game Theory | Play a subtraction game against the computer with a configurable pile and move set. View the move history and step through the dynamic-programming table to see which positions are winning and which moves lead to losing positions. |
@@ -36,6 +38,20 @@ A Phase 1 lesson in `library/essentials/` owns its validation, example, decision
 
 For a basic single-array lesson, start with the catalog entry, choose a small problem and a default input, then write the decision rule, justification, cost and a variation in `library/lessons.js`. Supply deterministic frames through `library/traces.js`. The player reads snapshots when stepping backward or seeking. Snapshot storage belongs to the teaching interface and is excluded from the algorithm's space bound. Test a normal case and a boundary case before linking the lesson.
 
+### Adding a lesson for beginners
+
+1. Use one stable lesson ID in the catalog, topic groups, practice cases and `learning/checks.js`. Each check records space-separated concept keys, a zero-based correct option, a question, two answers and an explanation. For example, the linear search check uses `index cost` and asks about a duplicate value.
+2. Reuse definitions in `learning/concepts.js` or supply a plain-language definition with a tiny example. Optional links point to existing hash routes. Keep definitions and checks independent of the current form values.
+3. `library/practice.js` calls `addStudyGuide` once per mounted lesson. In graph mode the algorithm summary is the anchor. Switching algorithms replaces both the old terms and the practice area. Quiz state lives only in the mounted page. These templates use trusted lesson content. Display user edits through text nodes.
+4. For a basic simulation add a worked example, pseudocode and a specific mistake in `learning/recipes.js`. For a graph editorial pair the intuition with a cost derivation in `learning/graph-reasoning.js`.
+5. Run `npm run test:browser -- tests/browser/learning.spec.js tests/browser/essentials.spec.js`. Inspect the numerical reasoning separately. UI tests verify the configured answer and feedback, so an incorrect answer key also needs human review.
+
+### Factorial growth and backtracking
+
+The simulator evaluates log₁₀(n!) by adding logs for small inputs and applying the first corrected Stirling approximation from 256 onward. No factorial-size array is built. The interactive comparison in `library/factorial/growth.js` uses exact BigInt counts through 20!.
+
+The permutation, assignment and travelling salesman traces share a swap-and-restore traversal in `library/factorial/search.js`. Frames distinguish a choice, a completed order and an undo. The visualizer caps exhaustive runs at five items and draws the whole prefix tree through three items. Larger examples show the active branch. The tour comparison also evaluates the optimal remaining cost by a memoized set of unvisited stops and last position. The N-Queens board uses column and diagonal masks for sizes one through six. The bounds refer to the algorithms, excluding the interface's saved frames.
+
 ### Graph algorithm catalog
 
 | Algorithm | What the trace shows |
@@ -50,7 +66,7 @@ For a basic single-array lesson, start with the catalog entry, choose a small pr
 | Floyd–Warshall | Intermediate vertices and updates to the all-pairs distance matrix. |
 | Kruskal | Weight-sorted edges, disjoint-set merges, cycle skips, and spanning tree or forest weight. |
 
-The home page lists Trees, Sequences & Lists, and Dynamic Programming on the roadmap. The [Contest Math Workbench roadmap](CONTEST_MATH_WORKBENCH.md) also describes prime sieves and factorization, the Chinese remainder theorem, and combinatorics. Math Concepts currently exposes Modular Arithmetic and Game Theory.
+The roadmap covers Trees, additional sequence structures and further DP topics such as grid paths, knapsack and coin change. The [Contest Math Workbench roadmap](CONTEST_MATH_WORKBENCH.md) also describes prime sieves and factorization, the Chinese remainder theorem, and combinatorics. Math Concepts currently exposes Modular Arithmetic and Game Theory.
 
 ## 2. Frontend-only architecture
 
@@ -71,6 +87,12 @@ flowchart TD
         Worker["Web Worker: compile or interpret"]
         Output["Output and diagnostics"]
 
+        Router --> Library["Topic guides, catalog and simulator"]
+        Library --> Lessons["Array, search, enumeration and DP visualizers"]
+        Lessons -->|"Available starters"| Editor
+        Lessons --> Study["Definitions, checks and practice"]
+        Stage --> Study
+        Math --> Study
         Router --> Input
         Router --> Math
         Router --> Editor
@@ -164,5 +186,5 @@ For local development, use `npm run dev` and open `http://127.0.0.1:5173`. The c
 
 ## 8. Verification
 
-- **Automated tests.** The MVP run passed 15 Node tests and 22 Playwright tests. The browser suite steps through all nine graph visualizers, exercises both math lessons, checks navigation at three viewport widths, and runs all nine graph starters and three modular inverse cases in C++17, Java 17, and Python 3.
+- **Automated tests.** Run `npm run test:all` for the current Node and Playwright suites. The catalog checks cover definitions, retry behavior and two worked problems per entry. The browser suite steps through all nine graph visualizers, exercises both math lessons, checks navigation at three viewport widths, and runs all nine graph starters and three modular inverse cases in C++17, Java 17, and Python 3.
 - **Project subpath.** A local `/dsa-lab/` smoke test loaded Modular Arithmetic and opened its composite-modulus Playground starter. Use the published Pages URL for production verification.

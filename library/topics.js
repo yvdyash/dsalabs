@@ -48,6 +48,11 @@ export const topics = {
         ["two-sum", "sorted-two-sum"],
       ],
       [
+        "Walk through sorted arrangements",
+        "Move from one ordering to its immediate successor.",
+        ["next-permutation","permutations"],
+      ],
+      [
         "Build sorted order",
         "Compare selecting one minimum, growing a sorted prefix and partitioning a small set of categories.",
         ["selection", "insertion", "sort-colors"],
@@ -70,6 +75,11 @@ export const topics = {
         ["triples", "subsets", "count"],
       ],
       [
+        "Factorial search and backtracking",
+        "Start with all possible orders, then constrain the choices or minimize their cost. Compare n! orders with computing a single number.",
+        ["permutations","next-permutation","assignment","n-queens","tsp","factorial"],
+      ],
+      [
         "From calls to saved results",
         "Compare a single chain with a branching tree. Choose Recursion to start and switch approaches on the same input.",
         ["factorial", "fibonacci", "stairs", "frog-1"],
@@ -87,7 +97,7 @@ export const topics = {
       [
         "DP in disguise",
         "A best ending sum needs just one previous state. In a game, a winning state depends on which losing states you can reach.",
-        ["kadane", "games"],
+        ["kadane", "games", "tsp"],
       ],
     ],
   },
@@ -102,7 +112,7 @@ export const topics = {
       [
         "Distances and networks",
         "Compare edge costs, path costs and the cost of connecting a whole network.",
-        ["zeroone", "dijkstra", "floyd", "kruskal"],
+        ["zeroone", "dijkstra", "floyd", "kruskal","tsp"],
       ],
     ],
   },

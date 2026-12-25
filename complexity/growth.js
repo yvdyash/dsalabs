@@ -13,7 +13,7 @@ export function drawGrowth(canvas, { n, cases, seconds, rate }) {
   const maxLog = Math.max(12, budget + 2);
   const x = value => 37 + (width - 47) * Math.log10(value / 2) / Math.log10(5e8);
   const y = log => 144 - 132 * log / maxLog;
-  const colors = ["#627581", "#007969", "#4661aa", "#93569c", "#ad5421", "#903946", "#483b73"];
+  const colors = ["#627581", "#007969", "#4661aa", "#93569c", "#ad5421", "#903946", "#483b73", "#cd7100"];
   context.font = "11px system-ui";
   context.lineWidth = 1;
   context.textAlign = "right";

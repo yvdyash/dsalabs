@@ -49,7 +49,7 @@ export function visualizer() {
     if (practice.dataset.algo !== algo) {
       practice.dataset.algo = algo;
       practice.replaceChildren();
-      addPractice(practice, algo, graphProblems[algo]);
+      addPractice(practice, algo, graphProblems[algo], el("algorithmSummary"));
     }
     el("algorithmSummary").textContent = algorithmSummaries[algo];
     issue = incompatibility(algo, graph);

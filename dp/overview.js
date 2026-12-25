@@ -5,7 +5,8 @@ export function mountDpOverview(host, lessons) {
   host.innerHTML = `
     <header class="dp-header dp-introduction">
       <h1>Dynamic Programming</h1>
-      <p>Dynamic programming breaks a problem into states and reuses their answers. Learn the vocabulary, then follow one Fibonacci calculation from plain recursion to a bottom-up table.</p>
+      <p>Suppose you can climb one or two stairs at a time. To reach stair 5, your last move must come from 4 or 3. But counting routes to 4 also requires counting routes to 3. Why do that work twice?</p>
+      <p>Dynamic programming (DP) gives each smaller question a name, such as ways(3), and reuses its answer. The question must capture everything that affects that answer. If two long jumps in a row were forbidden, you would also need to remember the previous jump. Follow the same idea below with Fibonacci.</p>
     </header>
     <div class="dp-guide">
       ${dpGlossary}

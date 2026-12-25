@@ -36,6 +36,10 @@ export function mountDp(host) {
         const region = document.createElement("section");
         host.append(region);
         mounted.set(id, { region, ...mountLesson(region, id, lesson) });
+        if (id === "factorial") region.insertAdjacentHTML("beforeend", `
+          <section class="learning-section"><h2>Does computing n! take factorial time?</h2>
+          <p>For 5! we can start at 1 and multiply by 2, 3, 4 and 5. Four multiplications give 120. Listing the 120 arrangements of five runners is a different task. Even if checking each arrangement takes just one step, the number of checks grows by a factor of six when a sixth runner joins.</p>
+          <a class="learn-action" href="#algorithms/permutations">Explore the permutation tree</a></section>`);
         addPractice(region, id, topicProblems[id]);
       }
       for (const [key, { region }] of mounted)

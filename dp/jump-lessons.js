@@ -82,7 +82,7 @@ export const jumpLessons = {
     summary:
       "Compare the cost of the last two possible jumps and reconstruct the cheapest route.",
     prompt:
-      "A frog starts on stone 1 and wants to reach the last stone. It can jump forward one or two positions. A jump costs the absolute difference between the two heights. Find the minimum total cost.",
+      "A frog starts on stone 1 and wants to reach the last stone. It can jump forward one or two positions. A jump costs the absolute difference between the two heights. From 30 down to 10 costs 20, just like going from 10 up to 30. Find the minimum total cost.",
     recurrence:
       "cost(1) = 0 · cost(i) = min(cost(j) + |h[i] − h[j]|) for valid j ∈ {i−1, i−2}",
     dependencies: predecessors,

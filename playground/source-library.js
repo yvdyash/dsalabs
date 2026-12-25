@@ -63,7 +63,7 @@ export function showLibrary(dialog, language, choose) {
     ...Object.entries(essentials).map(([id, lesson]) => [
       "pattern-" + id,
       lesson.title,
-      "Arrays and searching",
+      lesson.time.includes("!") ? "Factorial search and backtracking" : "Arrays and searching",
       dpLanguages[language].filename,
     ]),
   ]) {

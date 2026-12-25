@@ -1,6 +1,9 @@
+import { addStudyGuide } from "../learning/guide.js";
+
 // One floating question at a time, anchored to its statement on wide screens.
-export function addPractice(host, id, problems) {
+export function addPractice(host, id, problems, anchor) {
   if (!problems?.length) return;
+  addStudyGuide(host, id, anchor);
   const section = document.createElement("section");
   section.className = "pattern-practice";
   section.innerHTML = `<h2>Spot the pattern</h2>

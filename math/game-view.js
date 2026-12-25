@@ -3,7 +3,8 @@ import { gameAnalysis } from "./game-analysis.js";
 
 export function gameView(host) {
   host.innerHTML = `
-    <header class="learning-intro"><h1>Game Theory</h1><p>Use dynamic programming to decide which player can force a win.</p></header>
+    <header class="learning-intro"><h1>Game Theory</h1><p>Use dynamic programming to decide which player can force a win.</p>
+    <p>Read each position from the side about to play. With moves of 1 or 3, an empty pile loses. One stone wins because you can leave zero. Two stones lose because your only move leaves one for the opponent. Three stones win because you can take all three. Now predict the outcome at four before opening the table.</p></header>
     <h2>Subtraction game</h2><p>The starting example uses 9 stones and allows moves of 1 or 3. In a contest game problem, you have to predict the winner if both players choose their best moves. Try one round, then see how dynamic programming replaces guessing with a table of winning and losing positions.</p>
     <div class="math-grid">
       <form class="math-card">

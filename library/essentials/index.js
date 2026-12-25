@@ -1,3 +1,7 @@
+import { permutations } from "../factorial/permutations.js";
+import { nextOrder } from "../factorial/next.js";
+import { queens } from "../factorial/queens.js";
+import { tsp, assignment } from "../factorial/optimization.js";
 import { rotate } from "./rotate.js";
 import { missing } from "./missing.js";
 import { upper, capacity } from "./bounds.js";
@@ -24,4 +28,9 @@ export const essentials = {
   "missing-number": missing,
   "upper-bound": upper,
   "binary-answer": capacity,
+  permutations,
+  "next-permutation": nextOrder,
+  tsp,
+  assignment,
+  "n-queens": queens,
 };

@@ -1,3 +1,4 @@
+import { introductions } from "../learning/introductions.js";
 import { entries } from "./catalog.js";
 import { guides, memberships, topics } from "./topics.js";
 
@@ -29,6 +30,7 @@ export function mountGuides(host) {
         .join("");
       return `<section data-guide="${key}" hidden>
       <header class="learning-intro"><h1>${label}</h1><p>${intro}</p></header>
+      <section class="study-example">${introductions[key]}</section>
       <section class="learning-section paths"><h2>Choose a path</h2>
         <div class="topic-grid">${groups.map(group).join("")}</div>${browse(key)}
       </section></section>`;
@@ -46,7 +48,7 @@ export function mountGuides(host) {
     .querySelector("#dpDrawerTopics")
     .insertAdjacentHTML(
       "beforeend",
-      '<a href="#algorithms/kadane">Maximum subarray sum</a><a href="#math/games">Subtraction games</a>',
+      '<a href="#algorithms/kadane">Maximum subarray sum</a><a href="#math/games">Subtraction games</a><a href="#algorithms/tsp">Travelling salesman</a>',
     );
   document
     .querySelector("#mathDrawerTopics")

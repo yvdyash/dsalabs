@@ -2,6 +2,14 @@
 
 **Status** Math Concepts ships with Modular Arithmetic and the subtraction game. Prime sieves, factorization, CRT, combinatorics, Nim, and Sprague–Grundy remain planned. The lessons run locally in JavaScript. Optional modular inverse examples open in the Playground.
 
+## Where to begin
+
+For divisibility, start with `#algorithms/divisors`. The pairs (1, 9) and (3, 3) give three distinct positive divisors of 9. In `#algorithms/trial`, the same square-root boundary explains why testing 9 must include 3. These two small simulations are available now. The sieve below extends that idea to many related queries.
+
+For division, take 17 objects in groups of seven. The remainder is 3. Multiplying by 5 gives 85, with remainder 1. Multiplying the remainder instead gives 15, also with remainder 1. Ordinary division loses information because 3 and 10 have the same remainder modulo 7, yet their integer quotients on division by 2 are 1 and 5. Modular division asks a different question. Which residue x satisfies 2x ≡ 3 (mod 7)? Since 2 × 4 ≡ 1, multiply both sides by 4 to obtain x ≡ 12 ≡ 5. Check by doubling 5.
+
+For games, first try `#dp/stairs`. Counting routes adds the number of ways to reach earlier stairs. In `#math/games`, moves lead to an opponent’s turn. Replace addition with a yes-or-no question. Can any move leave the opponent a losing position? This explains why two tables with similar arrows can use different rules.
+
 ## 1. Learning flow and layout
 
 Open **Math Concepts** at `#math`. The current lesson routes are `#math/modular` and `#math/games`. Planned lessons will use the same route structure.

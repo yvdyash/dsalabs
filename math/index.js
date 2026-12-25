@@ -31,7 +31,7 @@ export function mathWorkbench(host) {
   const drawer = document.querySelector("#mathDrawerTopics");
   drawer.innerHTML = topicLinks;
   host.innerHTML = `
-    <section class="learning-intro" id="mathHeading"><h1>Math Concepts</h1><p>Look up the math behind competitive programming. Start with the core rules, open the reasoning when you need it, then try an example.</p></section>
+    <section class="learning-intro" id="mathHeading"><h1>Math Concepts</h1><p>If a problem asks for the remainder of a huge count, start with Modular Arithmetic. If two players take turns and both play optimally, start with Game Theory. Both lessons let you change the rules or inputs and follow the calculation.</p></section>
     <nav class="math-nav" aria-label="Math topics">${topicLinks}</nav>
     <section id="mathIntro" class="topic-grid">
       ${entries

@@ -51,7 +51,7 @@ export const entries = [
     "Modular inverse",
     "O(log m)",
     "O(1)",
-    "Use iterative extended Euclid or Fermat’s theorem for a prime modulus m.",
+    "Use extended Euclid when the number and m share no factor above 1. For prime m, Fermat’s theorem also works under that condition.",
     "#math/modular",
   ),
   entry(
@@ -179,6 +179,7 @@ export function examplesFor(time) {
   return entries.filter(
     (entry) =>
       entry.time === time ||
+      (time === "O(n!)" && entry.id === "next-permutation") ||
       (time === "O(n)" && ["O(n) average", "O(n + m)"].includes(entry.time)),
   );
 }

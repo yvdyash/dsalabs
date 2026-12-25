@@ -31,6 +31,7 @@ const presets = [
   ["One large array", 100000, 1, 1, 100000, 1, 4],
   ["Grid DP", 5000, 1, 2, 5000, 5000, 8],
   ["Many test cases", 1000, 100, 1, 1000, 1000, 4],
+  ["Permutation search", 10, 1, 1, 10, 1, 4],
   ["Subset search", 24, 1, 1, 16777216, 1, 8],
 ];
 
@@ -50,11 +51,12 @@ function renderTime(target, { n, cases, seconds, rate }) {
             ${examplesFor(name).map(item => `<a href="${item.href}">${item.title}${item.time === name ? "" : " · " + item.time}<span>${item.space} space →</span></a>`).join("")}
           </div>
         </div>
-        <div>${magnitude(logWork)}
+        <div>${name === "O(n!)" && logWork < 12 ? Math.round(10 ** logWork).toLocaleString("en-US") : magnitude(logWork)}
           <div class="sim-track"><i style="width:${Math.min(100, (logWork + 1) / (Math.log10(seconds * rate * 1e6) + 1) * 80)}%"></i></div>
         </div>
         <div>${magnitude(logRatio + Math.log10(seconds))} s<small>${fits ? "Within budget" : "Over budget"}</small></div>
       </div>`).join("")}
+    <p class="sim-note"><b>Why does n! climb so fast?</b> Every new item can occupy any position in an existing ordering. Going from ${n.toLocaleString("en-US")} to ${(n+1).toLocaleString("en-US")} items multiplies the number of orders by ${(n+1).toLocaleString("en-US")}. The number of subsets only doubles. The estimate counts one operation per full order. Writing every item takes extra work. <a href="#algorithms/permutations">Watch the choices branch →</a></p>
     <p class="sim-note">The vertical tick marks your time limit. Bars use a logarithmic scale and stop at the right edge. The numbers show the full estimate.</p>`;
 }
 
@@ -81,6 +83,10 @@ export function mountComplexity(host) {
   host.innerHTML = `
     <header class="sim-heading"><h1>Complexity Simulator</h1>
       <p>Try a contest constraint. Which approaches fit the time limit, and how much space would your data need?</p>
+      <details class="study-help"><summary>Work through a time and memory limit</summary>
+      <p>Suppose a problem gives you 100,000 readings, one second and 256 MiB. At an assumed 100 million simple operations per second, scanning every reading once costs about 0.001 seconds. Visiting all ordered pairs costs 10 billion operations, about 100 seconds. Even skipping reversed pairs leaves about 50 seconds.</p>
+      <p>One packed four-byte integer per reading uses 400,000 bytes, about 0.38 MiB. A square table of those integers needs 40 billion bytes, over 37 GiB. Keeping only a running maximum takes one extra value.</p>
+      <p>Double the input size and compare the rows. Use these estimates to reject expensive approaches early. Actual time depends on the operations, language and judge hardware.</p></details>
     </header>
     <form class="simulator">
       <div class="sim-presets">${presets.map(([label], i) => `<button type="button" data-preset="${i}">${label}</button>`).join("")}<button type="button" data-reset>Reset</button></div>

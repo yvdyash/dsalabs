@@ -1,6 +1,17 @@
 # DSA Labs
 
-DSA Labs is a static learning workspace for data structures, algorithms, and competitive programming. Browse 42 entries by topic or complexity. The 14 array and search lessons include editable step-by-step examples, approach comparisons and three language starters per lesson. Every catalog entry has two practice problems with worked sample cases. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
+DSA Labs is a static learning workspace for data structures, algorithms, and competitive programming. Browse 47 entries by topic or complexity. The 14 array and search lessons and five factorial search lessons include editable step-by-step examples, approach comparisons and three language starters per lesson. Every catalog entry has two practice problems with worked sample cases. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
+
+## First visit
+
+A data structure organizes information. An algorithm describes the steps to solve a problem using that information. Try these paths after opening the app. The part beginning with `#` goes after the site address.
+
+1. **Start with an array.** Open `#arrays` and find the first ticket marked 4. On `#algorithms/linear`, step until it appears. The sixth ticket has index 5 because counting positions starts at zero. Change the target to 10. Why must the search read every ticket?
+2. **Change one assumption.** On `#algorithms/binary`, the values are sorted. Search for 16. Seeing 7 in the middle eliminates four positions at once. Try explaining why that shortcut would be unsafe on the original tickets.
+3. **Predict the cost.** Use `#complexity` to compare a scan with repeated halving. Increase the input size. Count the checks an algorithm needs separately from the storage it needs.
+4. **Test your understanding.** Expand **Before you start** for unfamiliar terms. Answer **Check your reasoning** and try again after reading the feedback. Under **Spot the pattern**, propose a solution before opening either worked problem.
+
+Continue with `#recursion` and `#dp/fibonacci` to see repeated calls, `#graphs` to model connections, or `#math/modular` for problems that ask for a remainder. The 13 introductory simulations include pseudocode, a language-independent outline you can translate yourself. Lessons with runnable examples link to the Playground.
 
 ## Architecture
 
@@ -10,11 +21,14 @@ flowchart TD
     App --> Directory["Topics and Algorithms"]
     App --> Simulator["Complexity Simulator"]
     Simulator --> Directory
-    Directory --> Arrays["Arrays and searching"]
+    Directory --> Study["Definitions, reasoning checks and worked problems"]
+    Directory --> Arrays["Arrays, searching and enumeration"]
     Directory --> DP["Dynamic programming"]
     Directory --> Graph["Graph Visualizer: JavaScript reference traces"]
     Directory --> Math["Math Concepts: calculations and interactive views"]
-    Arrays --> Playground
+    Arrays -->|"Selected starters"| Playground
+    Graph --> Playground
+    Math -->|"Inverse examples"| Playground
     DP --> Playground
     App --> Playground["Playground: editable code and input"]
     Playground --> Worker["Web Worker: C++17, Java 17, or Python 3"]
@@ -33,7 +47,7 @@ Run `npm run dev` with Python 3 installed, then open <http://127.0.0.1:5173>. Th
 | Command | Coverage |
 |---|---|
 | `npm test` | Algorithm results, graph input validation, trace capture and comparison, Python starter behavior for all nine graph algorithms, and math correctness. |
-| `npm run test:browser` | All nine graph visualizers and editorials, modular arithmetic and game theory interactions, site routes at three viewport sizes, file import, starter switching, and actual Playground runs of all graph and modular inverse starters in C++17, Java 17, and Python 3. |
+| `npm run test:browser` | Definitions, answer feedback and both practice problems on every catalog route, DP playback, all nine graph visualizers and editorials, modular arithmetic and game theory interactions, site routes at three viewport sizes, file import, starter switching, and actual Playground runs of graph, array, search, factorial exploration and modular inverse starters in C++17, Java 17, and Python 3. |
 | `npm run test:all` | Both suites. |
 
 For the browser tests, use Node.js 20 or later. Run `npm ci` and `npx playwright install chromium` once. The tests start a local static server on port 5174 and use the browser toolchains. Python and Java execution require access to the toolchains’ asset hosts.
@@ -42,6 +56,8 @@ For the browser tests, use Node.js 20 or later. Run `npm ci` and `npx playwright
 
 | Directory | Responsibility |
 |---|---|
+| `learning/` | Beginner examples, prerequisite definitions, reasoning checks, graph explanations and pseudocode. |
+| `library/factorial/` | Permutations, next permutation, traveling salesperson, assignment and N-Queens lessons. |
 | `library/` | Shared catalog, topic paths, lesson player and practice questions. |
 | `library/essentials/` | Array and searching lessons, custom simulations, comparisons and code dialog. |
 | `starters/essentials/` | Runnable C++, Java and Python files organized by lesson. |

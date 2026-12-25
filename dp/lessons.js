@@ -22,7 +22,7 @@ export const lessons = {
     combine: (n, values) => (n === 0 ? 1 : n * values[0]),
     notes: {
       recursive:
-        "Each call makes one child call. The stack holds the unfinished multiplications until the base case returns.",
+        "Each non-base call makes one child call. The stack holds the unfinished multiplications until the base case returns.",
       table:
         "Fill the values from 0 upward. Every entry reads the value one position to its left.",
     },
@@ -64,7 +64,7 @@ export const lessons = {
     editorial: [
       [
         "Where does the extra work come from?",
-        "F(8) calls F(7) and F(6). The F(7) branch already evaluates F(6), so the second branch repeats it. Locate F(4) in the state selector and follow its later calls.",
+        "First read F(3) as “the value at index 3”. The initial values give F(2) = 1 + 0 = 1 and F(3) = 1 + 1 = 2. Now zoom out. F(8) calls F(7) and F(6). The F(7) branch already evaluates F(6), so the second branch repeats it. Locate F(4) in the state selector and follow its later calls.",
       ],
       [
         "Why can we reuse an answer?",

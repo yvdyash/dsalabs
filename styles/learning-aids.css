@@ -1,0 +1,117 @@
+.study-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+.study-start,
+.study-check,
+.study-example,
+.study-help {
+  grid-column: 1 / -1;
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.study-start,
+.study-help {
+  margin: 10px 0 16px;
+  font-size: 0.93rem;
+}
+.study-start summary,
+.study-help summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.study-start dl,
+.study-help[open],
+.study-example,
+.study-check {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(14px, 2vw, 24px);
+}
+.study-start dt {
+  font-weight: 700;
+}
+.study-start dd {
+  margin: 0;
+  color: var(--muted);
+  max-width: 78ch;
+}
+.study-start dd + dt {
+  margin-top: 0.8rem;
+}
+.study-start a,
+.study-example a,
+.study-help a,
+.study-link {
+  color: var(--accent);
+  font-weight: 650;
+}
+.study-example,
+.study-check {
+  margin: 20px 0;
+}
+.study-example h2,
+.study-check h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.study-example p,
+.study-check p,
+.study-help p {
+  max-width: 78ch;
+  margin: 0.65rem 0;
+}
+.study-check {
+  background: #edf8f4;
+  border-color: #c2e2d6;
+}
+.study-check > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.study-check button {
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  min-height: 40px;
+}
+.study-check button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.study-check[data-correct="false"] button[aria-pressed="true"] {
+  background: #924819;
+}
+.study-check p:empty {
+  margin: 0;
+}
+.study-example pre {
+  background: #f3f6f5;
+  padding: 14px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  font: 0.9rem/1.65 var(--mono);
+}
+.study-example table {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  border-spacing: 3px;
+  font-size: 0.9rem;
+}
+.study-example td {
+  background: #f2f5f4;
+  border-radius: 4px;
+  padding: 5px;
+}
+.study-example th {
+  text-align: left;
+}
+.study-example td:nth-child(7) {
+  color: white;
+  background: var(--accent);
+}

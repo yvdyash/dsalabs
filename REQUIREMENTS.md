@@ -1,14 +1,27 @@
 # DSA Labs · Product requirements
 
-**Status** Product requirements for the Graphs and Playground experience. The MVP includes the Graphs guide, Graph Visualizer, and Playground. Trees, Sequences & Lists, and Dynamic Programming remain planned. See the [technical design](TECHNICAL_DESIGN.md) for the current implementation.
+**Current scope** DSA Labs includes Arrays, Searching and sorting, Recursion and enumeration, Graphs, Math Concepts, Dynamic Programming, the Algorithms directory, Complexity Simulator and Playground. The graph-specific requirements below describe one learning path. Future lessons are called out separately. See the [technical design](TECHNICAL_DESIGN.md) for the implementation.
 
 The [Contest Math Workbench design](CONTEST_MATH_WORKBENCH.md) covers the two shipped Math Concepts lessons and the planned tools.
+
+## Beginner learning requirements
+
+- A learner starting on Home can follow one array from the guide into a working search. Explain the difference between a position and a value before introducing loops.
+- Every catalog lesson offers definitions beside the example. Opening a definition must preserve edited inputs, playback position and scroll context.
+- Give learners a decision they can make before reading the solution. Both choices should produce an explanation and allow another attempt. Keep these examples self-contained so editing the visualizer cannot change the question.
+- Show how to apply the idea in two unfamiliar settings, including input, output and reasoning. Explain when an assumption such as sorted input or nonnegative costs matters.
+- Separate the cost of solving a problem from the cost of recording a replay. Describe what grows, which operation repeats and what needs to stay in memory.
+- Make lessons usable without running code. Label pseudocode clearly. Where a starter exists, give the input format and a way to check its output.
 
 ## 1. Primary journey
 
 ```mermaid
 flowchart LR
-    Home["Home"] --> Guide["Graphs guide"]
+    Home["Home"] --> Arrays["First array example"] --> Search["Linear search"]
+    Home --> Catalog["Algorithms"] --> Lesson["Lesson or visualizer"]
+    Search --> Check["Reasoning check and practice"]
+    Lesson --> Check
+    Home --> Guide["Graphs guide"]
     Guide --> Visualizer["Graph Visualizer"]
     Visualizer -->|"Read editorial"| Editorial["Editorial dialog"]
     Visualizer -->|"Open Playground"| Playground["Playground"]
@@ -161,15 +174,15 @@ Provide a visible **Back to code** action and Escape support. Keep keyboard focu
 2. Add Dijkstra, 0–1 BFS and Kruskal, weighted and multigraph fixtures, and their editorials.
 3. Connect the playground, verify all three languages, and exercise compilation errors, cancellation and runtime download failures before declaring Graphs complete.
 
-### Planned subject areas
+### Extensions to current coverage
 
 | Subject | Start here | Build toward |
 |---|---|---|
 | Trees | Root an undirected tree. Trace parent, depth, preorder, postorder, and subtree sizes. | Diameter, ancestor queries with binary lifting, then subtree DP once the learner understands postorder. |
-| Sequences & Lists | Show index changes in arrays and strings with prefix sums, two pointers, and sliding windows. | Singly linked list pointer changes, stack and monotonic stack, FIFO queue, deque, and binary heap operations behind a priority queue. |
-| Dynamic Programming | Follow factorial's call stack, compare Fibonacci recursion and memoization, then count routes through a grid. | Teach tabulation and extend to one-dimensional DP, minimum-cost paths, knapsack, and subsequences. See the [DP proposal](#11-proposed-dynamic-programming-section). |
+| Sequences & Lists | Build on the existing array lessons on prefix sums, two pointers and sliding windows. Extend them to strings. | Singly linked list pointer changes, stack and monotonic stack, FIFO queue, deque, and binary heap operations behind a priority queue. |
+| Dynamic Programming | Factorial, Fibonacci, Climbing Stairs and Frog 1 already include code for recursion, memoization and tabulation. | Extend to grid paths, knapsack, coin change and subsequences. See the [DP roadmap](#11-dynamic-programming). |
 
-## 10. Proposed advanced feature · Break the claim
+## 10. Dijkstra exercise · Break the claim
 
 Offer an optional challenge from the visualizer after a worked example. The learner gets a plausible algorithmic claim and a working seven-vertex graph. Their task is to change one edge, predict which decision will fail, and replay the evidence. This practices constructing counterexamples, a skill competitors use to test a greedy idea before coding it.
 
@@ -177,12 +190,12 @@ Offer an optional challenge from the visualizer after a worked example. The lear
 
 **Reveal:** For example, changing (1,2) from 3 to 8 makes the shortcut return 8 on discovery. Freeze that trace and advance the reference run on the same drawing: it extracts 3 at cost 2, improves 2 to cost 3 via 1→3→2, then extracts 2. Show both paths and costs. The distinction to explain is when a tentative distance becomes final. If the costs still agree, show the observed tie or agreement and allow another edit. An equal-cost alternative path alone does not refute a minimum-cost claim.
 
-Run both traces locally on an isolated copy of the preset. Let the learner predict before revealing, step through the first consequential difference and reset the challenge. Keep the deliberately flawed rule labeled throughout. Returning to the visualizer restores the prior graph and paused step. This is a proposal for a pilot after reference playback is working.
+Run both traces locally on an isolated copy of the preset. Let the learner predict before revealing, step through the first consequential difference and reset the challenge. Keep the deliberately flawed rule labeled throughout. Returning to the visualizer restores the prior graph and paused step.
 
 
-## 11. Proposed Dynamic Programming section
+## 11. Dynamic Programming
 
-Factorial and Fibonacci form the first interactive preview. Climbing Stairs and Frog 1 extend it with counting and minimum-cost jumps. Grid paths and the other contest lessons remain planned. The lessons teach learners to define a subproblem in words, spot repeated work, and derive an evaluation order. The same worked example should carry from the explanation to the visualizer and code. Every lesson should explain why the recurrence is correct, what each state means, and where its time and space costs come from.
+Factorial and Fibonacci introduce call stacks and overlapping states. Climbing Stairs and Frog 1 extend it with counting and minimum-cost jumps. Grid paths and the other contest lessons remain planned. The lessons teach learners to define a subproblem in words, spot repeated work, and derive an evaluation order. The same worked example should carry from the explanation to the visualizer and code. Every lesson should explain why the recurrence is correct, what each state means, and where its time and space costs come from.
 
 ### Lesson progression
 

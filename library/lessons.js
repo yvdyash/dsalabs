@@ -78,7 +78,7 @@ export const lessons = {
     values: mixed,
     question:
       "How would you fill the next sorted position if swaps were expensive?",
-    idea: "Scan the unsorted suffix, remembering its smallest index. Swap that item into the first unfilled slot. Repeat on the remaining suffix.",
+    idea: "Scan the unsorted suffix, remembering the index of its smallest value. Swap that item into the first unfilled slot. Repeat on the remaining suffix.",
     proof:
       "The first scan finds 1 at index 3. Swap it with 8. Every unplaced item is at least 1, so this position is final. Repeating the same reasoning fixes one position per pass.",
     cost: "The scans take (n − 1) + (n − 2) + … + 1 comparisons, even on sorted data. At most n − 1 real swaps are needed and all work happens in place.",

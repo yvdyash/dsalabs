@@ -41,17 +41,18 @@ export function mountPattern(host, entry, lesson) {
       <section class="algo-lab">
         <h2>Try the example</h2><p>${lesson.question}</p>
         <form class="algo-filters">
-          <label>${second ? "List A" : "Values"}<input name="items" required value="${values.join(" ")}"></label>
-          ${second ? `<label>List B<input name="second" required value="${second.join(" ")}"></label>` : ""}
+          <label>${lesson.firstLabel || (second ? "List A" : "Values")}<input name="items" required value="${values.join(" ")}"></label>
+          ${second ? `<label>${lesson.secondLabel || "List B"}<input name="second" required value="${second.join(" ")}"></label>` : ""}
           ${target === undefined ? "" : `<label>${label}<input name="target" type="number" required min="-999" max="999" value="${target}"></label>`}
           ${lesson.end === undefined ? "" : `<label>Right index<input name="end" type="number" required min="0" max="9" value="${lesson.end}"></label>`}
           <button class="primary">Apply</button><button type="reset">Reset</button>
         </form>
-        <small>${lesson.hint || "Use 1–10 " + (lesson.sorted ? "sorted " : "") + "integers from −99 to 99 per list."} Indices start at 0.</small>
+        <small>${lesson.hint || "Use 1–10 " + (lesson.sorted ? "sorted " : "") + "integers from −99 to 99 per list."} ${lesson.firstLabel ? "" : "Indices start at 0."}</small>
         <p role="alert"></p>
         ${lesson.approaches ? `<label>Animate approach <select data-approach>${lesson.approaches.map(([name]) => `<option>${name}</option>`).join("")}</select></label><p class="algo-note">View code shows the linear approach. Compare addition counts below the animation.</p>` : ""}
         <div class="pattern-tools"><div data-player></div><div data-source></div></div>
-        <div class="algo-stage"><div data-lanes></div><div data-stats></div><p role="status"></p></div>
+        <div class="algo-stage"><div data-scene></div><div data-lanes></div><div data-stats></div><p role="status"></p></div>
+        ${lesson.scene || id === "next-permutation" ? '<div class="branch-jumps"><button type="button" data-next-leaf>Next result</button><button type="button" data-finish>Jump to end</button></div>' : ""}
         <div data-comparison></div>
       </section>
       <aside>
@@ -65,12 +66,13 @@ export function mountPattern(host, entry, lesson) {
     </div>`;
   const get = (selector) => host.querySelector(selector);
   const form = get("form");
-  let previous, lastIndex;
+  let previous, lastIndex, scene;
   const playback = player(
     get("[data-player]"),
     (frame, index) => {
       if (frame === previous) return;
       const adjacent = index === lastIndex + 1;
+      if (scene) get("[data-scene]").innerHTML = scene(frame);
       renderLanes(
         get("[data-lanes]"),
         frame.rows.map(lane).join(""),
@@ -96,11 +98,24 @@ export function mountPattern(host, entry, lesson) {
       : lesson.run;
     const frames = run(...current);
     const [a, , b] = current;
-    const rows = [row(Array.isArray(b) ? "List A" : "Input", a)];
+    scene = lesson.scene?.(a, frames, b);
+    const rows = lesson.stdin
+      ? []
+      : [row(lesson.firstLabel || (Array.isArray(b) ? "List A" : "Input"), a)];
     const stats = {};
     if (current[1] !== undefined) stats[label] = current[1];
     if (lesson.end !== undefined) stats["Right index"] = b;
-    if (Array.isArray(b)) rows.push(row("List B", b));
+    if (Array.isArray(b)) rows.push(row(lesson.secondLabel || "List B", b));
+    const jump = get("[data-next-leaf]");
+    if (jump) {
+      get("[data-finish]").onclick = () => playback.seek(frames.length);
+      jump.onclick = () => {
+        const next = frames.findIndex(
+          (f, i) => i >= lastIndex && f.event === "leaf",
+        );
+        playback.seek(next < 0 ? frames.length : next + 1);
+      };
+    }
     playback.set([
       {
         text: "Predict the first decision, then press Play or step forward.",
@@ -156,6 +171,7 @@ export function mountPattern(host, entry, lesson) {
       apply();
     });
   apply();
+  lesson.supplement?.(host);
   addPractice(host, id, lesson.practice);
   return playback;
 }

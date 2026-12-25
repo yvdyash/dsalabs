@@ -1,3 +1,4 @@
+import { recipe } from "../learning/recipes.js";
 import { relatedProblems } from "./related-problems.js";
 import { addPractice } from "./practice.js";
 import { memberships, topics } from "./topics.js";
@@ -25,7 +26,11 @@ function searchText(value) {
 function mountDirectory(host) {
   host.innerHTML = `
     <header class="sim-heading"><h1>Algorithms</h1>
-      <p>Choose a problem to explore or narrow the list to fit a contest constraint.</p></header>
+      <p>Choose a problem to explore or narrow the list to fit a contest constraint.</p>
+      <details class="study-help"><summary>How do I read time and space?</summary>
+      <p>Let n be the number of items. Time describes how much work the algorithm does as n grows. Space describes how much storage it needs. A scan can read a million items yet keep just one running maximum, so it takes O(n) time and O(1) extra space.</p>
+      <p>Big O gives an upper bound on growth. Doubling n roughly doubles a full scan and quadruples a full square table. A logarithmic search needs about one extra halving. Check each lesson for assumptions such as sorted input or average lookup cost.</p>
+      <p>Time is worst case unless marked average. n is the input size, m the second list size or modulus, R the answer range and k the move count. V counts vertices and E counts edges. Space includes the call stack and excludes visualization history. Graph costs assume adjacency lists unless specified.</p></details></header>
     <nav class="path-chips" aria-label="Filter by topic">
       <a href="#algorithms" data-filter="">All topics</a>
       ${Object.entries(topics)
@@ -41,7 +46,6 @@ function mountDirectory(host) {
       ${filters("time", "Time complexity")}${filters("space", "Extra space")}
       <button type="button">Clear filters</button>
     </div>
-    <details class="algo-note"><summary>How to read time and space costs</summary>Time is worst case unless marked average. n is the input size, m the second list size or modulus, R the answer range and k the move count. V counts vertices and E counts edges. Space includes the call stack and excludes visualization history. Graph costs assume adjacency lists unless specified.</details>
     <p role="status"></p><div class="algo-list"></div>`;
   const query = host.querySelector("input");
   const [time, space] = host.querySelectorAll("select");
@@ -226,6 +230,7 @@ function mountLesson(host, entry) {
       if (form.isConnected) apply();
     });
   apply();
+  host.append(recipe(id));
   addPractice(host, id, relatedProblems[id]);
   return playback;
 }

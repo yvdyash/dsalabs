@@ -11,6 +11,7 @@ export function sampleInput(
   t = lesson.target,
   b = lesson.second ?? lesson.end,
 ) {
+  if (lesson.stdin) return lesson.stdin(a);
   const lines = [a.length, a.join(" ")];
   if (Array.isArray(b)) lines.push(b.length, b.join(" "));
   else if (t !== undefined) lines.push(b === undefined ? t : t + " " + b);
@@ -18,8 +19,11 @@ export function sampleInput(
 }
 
 function format(lesson) {
+  if (lesson.format) return lesson.format;
   const tail = lesson.second
-    ? "Repeat for list B."
+    ? "Repeat for " +
+      (lesson.secondLabel || "list B") +
+      " using its own length."
     : lesson.end !== undefined
       ? "Finish with inclusive left and right indices."
       : lesson.target !== undefined
