@@ -1,14 +1,21 @@
 # DSA Labs
 
-DSA Labs is a static learning workspace for data structures, algorithms, and competitive programming. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
+DSA Labs is a static learning workspace for data structures, algorithms, and competitive programming. Browse 42 entries by topic or complexity. The 14 array and search lessons include editable step-by-step examples, approach comparisons and three language starters per lesson. Every catalog entry has two practice problems with worked sample cases. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
     Host["Static host"] --> App["DSA Labs in the browser"]
-    App --> Graph["Graph Visualizer: JavaScript reference traces"]
-    App --> Math["Math Concepts: calculations and interactive views"]
+    App --> Directory["Topics and Algorithms"]
+    App --> Simulator["Complexity Simulator"]
+    Simulator --> Directory
+    Directory --> Arrays["Arrays and searching"]
+    Directory --> DP["Dynamic programming"]
+    Directory --> Graph["Graph Visualizer: JavaScript reference traces"]
+    Directory --> Math["Math Concepts: calculations and interactive views"]
+    Arrays --> Playground
+    DP --> Playground
     App --> Playground["Playground: editable code and input"]
     Playground --> Worker["Web Worker: C++17, Java 17, or Python 3"]
     Worker --> Output["Output and diagnostics"]
@@ -35,6 +42,11 @@ For the browser tests, use Node.js 20 or later. Run `npm ci` and `npx playwright
 
 | Directory | Responsibility |
 |---|---|
+| `library/` | Shared catalog, topic paths, lesson player and practice questions. |
+| `library/essentials/` | Array and searching lessons, custom simulations, comparisons and code dialog. |
+| `starters/essentials/` | Runnable C++, Java and Python files organized by lesson. |
+| `complexity/` | Time and memory estimates, growth chart and linked example lists. |
+| `dp/` | Recursion, memoization and tabulation visualizers. |
 | `graph/` | Parse edge lists, validate algorithm inputs, define fixtures and position vertices. |
 | `algorithms/` | Generate deterministic reference traces independently of the interface. |
 | `ui/` | Draw the graph, control playback, inspect state and present editorials. |

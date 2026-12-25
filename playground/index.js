@@ -1,20 +1,26 @@
-import { dpLanguages, hasDpExample, loadDpExample } from "../dp/examples.js";
+import {
+  dpCodeApproach,
+  dpLanguages,
+  hasDpExample,
+  loadDpExample,
+} from "../dp/examples.js?v=2";
+import { hasPattern, loadPattern } from "../library/essentials/code.js";
 import { hasMathExample, loadMathExample } from "./math-examples.js?v=2";
 import { graphRoutes } from "../ui/graph-navigation.js";
 import { catalog, hasSource } from "../algorithms/index.js";
 import { starter } from "../starters/index.js";
-import { warm } from "../runtime/index.js?v=2";
+import { warm } from "../runtime/index.js?v=3";
 import { programInput } from "./snapshot.js";
 import { mountPlayground } from "./view.js?v=5";
 import { replayDialog } from "./replay.js?v=3";
-import { execution } from "./execution.js?v=5";
+import { execution } from "./execution.js?v=6";
 import {
   localFileTypes,
   readLocalSource,
   showLibrary,
   starterContext,
   starterFilename,
-} from "./source-library.js?v=3";
+} from "./source-library.js?v=4";
 
 export function playground(host, current) {
   const tab = mountPlayground(host);
@@ -38,7 +44,9 @@ export function playground(host, current) {
 
   function enable() {
     el("run").disabled = busy || !active;
-    const plainSource = ["math", "dp", "local"].includes(selection?.type);
+    const plainSource = ["math", "dp", "local", "pattern"].includes(
+      selection?.type,
+    );
     el("visualizeRun").hidden = plainSource;
     el("visualizeRun").disabled = busy || !active;
     el("reloadStarter").hidden = selection?.type === "local";
@@ -96,9 +104,10 @@ export function playground(host, current) {
       (draft.title
         ? "#math/modular"
         : (graphReturnHash ?? graphRoutes.visualizer));
-    el("pgAlgorithm").textContent = context
-      ? catalog[context.algo][0]
-      : (draft.title ?? "Local source file");
+    const title = context ? catalog[context.algo][0] : draft.title;
+    el("pgAlgorithm").textContent = draft.approach
+      ? `${title} · ${draft.approach}`
+      : (title ?? "Local source file");
     el("pgFormat").textContent = context
       ? `${context.graph.directed ? "Directed" : "Undirected"} · ${context.graph.weighted ? "weighted" : "unweighted"} · ${context.graph.base}-based. Enter the graph edge list${hasSource(context.algo) ? ", then the source and optional target on the final line." : "."}`
       : (draft.format ??
@@ -119,8 +128,14 @@ export function playground(host, current) {
         ? "local:" + language
         : next.type === "math"
           ? `math:${next.id}:${language}`
-          : next.type === "dp"
-            ? JSON.stringify(["dp", next.id, language, next.input])
+          : ["dp", "pattern"].includes(next.type)
+            ? JSON.stringify([
+                next.type,
+                next.id,
+                next.approach,
+                language,
+                next.input,
+              ])
             : JSON.stringify([
                 next.type,
                 next.context.algo,
@@ -150,11 +165,18 @@ export function playground(host, current) {
     const { context } = next;
     notice.textContent = "Loading starter…";
     try {
-      if (next.type === "math" || next.type === "dp") {
+      if (["math", "dp", "pattern"].includes(next.type)) {
         const example =
-          next.type === "dp"
-            ? await loadDpExample(next.id, language, next.input)
-            : await loadMathExample(next.id, language);
+          next.type === "pattern"
+            ? await loadPattern(next.id, language, next.input)
+            : next.type === "dp"
+              ? await loadDpExample(
+                  next.id,
+                  language,
+                  next.input,
+                  next.approach,
+                )
+              : await loadMathExample(next.id, language);
         if (version !== revision) return;
         showSource({ key, ...example });
         notice.textContent = "";
@@ -214,11 +236,13 @@ export function playground(host, current) {
     showLibrary(el("starterLibrary"), lang.value, (id) => {
       tab("editor");
       load(
-        hasMathExample(id)
-          ? { type: "math", id }
-          : hasDpExample(id)
-            ? { type: "dp", id: id.slice(3), input: null }
-            : { type: "starter", context: starterContext(id) },
+        hasPattern(id)
+          ? { type: "pattern", id: id.slice(8), input: null }
+          : hasMathExample(id)
+            ? { type: "math", id }
+            : hasDpExample(id)
+              ? { type: "dp", id: id.slice(3), approach: "table", input: null }
+              : { type: "starter", context: starterContext(id) },
       );
     });
   el("resumeLocal").onclick = () => {
@@ -259,12 +283,19 @@ export function playground(host, current) {
   return {
     show(fromGraphs, example, returnHash, options) {
       graphReturnHash = fromGraphs ? returnHash : undefined;
-      if (hasDpExample(example)) {
+      if (hasDpExample(example) || hasPattern(example)) {
         if (busy) runner.cancel();
         const language = options.get("lang");
         if (Object.hasOwn(dpLanguages, language)) setLanguage(language);
         tab("editor");
-        load({ type: "dp", id: example.slice(3), input: options.get("input") });
+        load({
+          type: hasPattern(example) ? "pattern" : "dp",
+          id: example.slice(hasPattern(example) ? 8 : 3),
+          approach: hasPattern(example)
+            ? undefined
+            : dpCodeApproach(options.get("approach")),
+          input: options.get("input"),
+        });
       } else if (hasMathExample(example)) {
         if (busy) runner.cancel();
         tab("editor");

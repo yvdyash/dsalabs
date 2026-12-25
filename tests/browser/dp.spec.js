@@ -70,6 +70,25 @@ test("the DP overview teaches the fixed Fibonacci example before the visualizers
 }) => {
   await page.setViewportSize({ width: 360, height: 850 });
   await page.goto("/#dp");
+  const glossary = page.getByRole("region", {
+    name: "Dynamic programming glossary",
+  });
+  await expect(page.locator(".dp-guide > section").first()).toHaveAttribute(
+    "aria-labelledby",
+    "dp-glossary-title",
+  );
+  await expect(glossary.locator("dt")).toContainText([
+    "State",
+    "Base case",
+    "Recurrence",
+    "Plain recursion",
+    "Memoization",
+    "Top-down",
+    "Tabulation",
+    "Bottom-up",
+  ]);
+  const grid = page.getByRole("table", { name: "Path counts for a 3 × 3 grid" });
+  await expect(grid.getByRole("cell", { name: "6", exact: true })).toBeVisible();
   const preview = page.getByRole("figure", { name: "Follow F(4)" });
   await expect(preview.getByRole("status")).toContainText(
     "Each F(2) makes its own calls",
@@ -179,6 +198,53 @@ test("Frog 1 validates edits and sends the applied heights and selected code to 
   await expect(page.locator("#stdout")).toHaveText("15", { timeout: 30_000 });
   await page.getByRole("link", { name: "Back to Frog 1" }).click();
   await expect(jumps).toContainText("Cheapest route 1 → 3 → 4");
+});
+
+test("each DP lesson shows three code approaches and opens the selected approach in Playground", async ({
+  page,
+}) => {
+  const lessons = [
+    ["factorial", "Factorial", "factorial(n - 1)", "fact[i - 1]"],
+    ["fibonacci", "Fibonacci", "fib(n - 1)", "value[i - 1]"],
+    ["stairs", "Climbing Stairs", "ways(n - 1)", "ways[stair - 1]"],
+    ["frog-1", "Frog 1", "cost(i - 1, height)", "cost[i - 1]"],
+  ];
+  for (const [id, title, recursiveCall, dependency] of lessons) {
+    await page.goto(`/#dp/${id}`);
+    await page.getByRole("button", { name: "View code" }).click();
+    const dialog = page.getByRole("dialog", { name: `${title} code` });
+    const source = dialog.locator("code");
+    const highlighted = source.locator("mark");
+    await dialog.getByRole("button", { name: "Simple recursion" }).click();
+    await expect(source).toContainText(recursiveCall);
+    await expect(highlighted).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Tabulation" }).click();
+    await expect(source).toContainText(dependency);
+    await expect(highlighted).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Memoization" }).click();
+    await expect(highlighted.filter({ hasText: "is not None" })).toHaveCount(1);
+    await expect(highlighted.filter({ hasText: "memo = [None]" })).toHaveCount(1);
+    await expect(highlighted.filter({ hasText: "ValueError" })).toHaveCount(0);
+    const addedArguments = highlighted.filter({ hasText: /^, memo$/ });
+    await expect(addedArguments).toHaveCount(id === "factorial" ? 3 : 4);
+    await expect(addedArguments.first()).toHaveCSS("display", "inline");
+    await dialog.getByLabel("Language").selectOption("cpp");
+    await expect(highlighted.filter({ hasText: "!= -1" })).toHaveCount(1);
+    await expect(highlighted.filter({ hasText: "#include <vector>" })).toHaveCount(id === "frog-1" ? 0 : 1);
+    await expect(highlighted.filter({ hasText: "std::cin" })).toHaveCount(0);
+    await expect(
+      highlighted.filter({ hasText: /^memo\[[in]\] =$/ }),
+    ).toHaveCount(1);
+    await dialog.getByLabel("Language").selectOption("java");
+    await expect(highlighted.filter({ hasText: "Arrays.fill(memo, -1)" })).toHaveCount(1);
+    await expect(highlighted.filter({ hasText: "import java.util.Scanner" })).toHaveCount(0);
+    await expect(highlighted.filter({ hasText: /^, long\[\] memo$/ })).toHaveCount(1);
+    const preview = await source.textContent();
+    await dialog.getByRole("link", { name: "Open in Playground" }).click();
+    await expect(page.locator("#pgAlgorithm")).toHaveText(`${title} · Memoization`);
+    await expect(page.locator("#code")).toHaveValue(preview);
+    await expect(page).toHaveURL(/approach=memo$/);
+  }
 });
 
 test("Climbing Stairs animates routes independently of the DP timeline", async ({

@@ -1,0 +1,340 @@
+.pattern-layout .algo-filters label:has(input[type="text"]),
+.pattern-layout label:has(input:not([type])) {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.pattern-layout .algo-stage {
+  padding: 16px;
+}
+.pattern-layout .algo-stage p {
+  margin: 12px auto 0;
+  min-height: 4.8em;
+}
+[data-lanes] h3 {
+  color: #34564e;
+  font-size: 0.85rem;
+}
+.pattern-lane {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 0 12px;
+}
+.pattern-lane div {
+  text-align: center;
+  min-width: 32px;
+  flex: 1 0 auto;
+  font: 1rem var(--mono);
+}
+.pattern-lane b {
+  display: block;
+  border-radius: 7px;
+  padding: 10px 4px;
+  background: white;
+  border: 1px solid #c8d9d4;
+}
+.pattern-lane small,
+.pattern-lane em {
+  display: block;
+  font: 0.75rem/1.6 var(--mono);
+}
+.pattern-lane em {
+  min-height: 1.6em;
+  color: #884606;
+  font-weight: bold;
+}
+.pattern-lane .window b {
+  background: #d5e8ff;
+  border-color: #87add5;
+}
+.pattern-lane .kept b {
+  background: #086354;
+  color: white;
+}
+.pattern-lane .probe b {
+  background: #ffdfa4;
+  color: #553000;
+  border-color: #cf8d26;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pattern-lane .probe b {
+    animation: probe-in 0.32s ease-out;
+  }
+  @keyframes probe-in {
+    from {
+      transform: translateY(-5px);
+    }
+  }
+}
+[data-stats] {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+[data-stats] span {
+  padding: 5px 9px;
+  font-size: 0.84rem;
+  background: white;
+  border-radius: 6px;
+}
+[data-stats] b {
+  color: var(--accent);
+}
+[data-comparison] {
+  margin-top: 24px;
+}
+[data-comparison] div {
+  margin-top: 16px;
+  font-size: 0.92rem;
+}
+[data-comparison] strong {
+  float: right;
+  color: var(--accent);
+}
+[data-comparison] meter {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+}
+.pattern-practice {
+  margin-top: 32px;
+  line-height: 1.6;
+}
+.pattern-practice p {
+  color: var(--muted);
+  margin: 8px 0 16px;
+}
+.pattern-practice > button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  padding: 16px;
+  line-height: 1.5;
+}
+.pattern-practice > button span {
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+.pattern-practice article {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 30px);
+  width: min(560px, 92vw);
+  max-height: min(88dvh, 660px);
+  inset: auto 0 auto;
+  transform: translateY(-50%);
+  margin: 0 auto;
+  color: #19372f;
+  box-shadow: 0 12px 55px #112d2840;
+  overscroll-behavior: contain;
+}
+.pattern-practice article::backdrop {
+  background: #112d282b;
+}
+.pattern-practice article button {
+  float: right;
+  margin-left: 12px;
+  font-size: 1.1rem;
+}
+.pattern-practice article h3 {
+  font-size: 1.08rem;
+}
+.pattern-io {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.pattern-io pre {
+  padding: 12px;
+  background: #eef5f2;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  font: 0.92rem/1.5 var(--mono);
+  color: #17362f;
+}
+@media (max-width: 540px) {
+  .pattern-layout .algo-stage {
+    padding: 10px;
+  }
+  .pattern-lane div {
+    min-width: 23px;
+    font-size: 0.84rem;
+  }
+  .pattern-lane b {
+    padding-inline: 2px;
+  }
+  .pattern-lane {
+    gap: 3px;
+  }
+}
+.pattern-code {
+  margin-top: 14px;
+  color: var(--accent);
+}
+.paths {
+  grid-column: 1 / -1;
+}
+.paths > a,
+[data-topic-guide] a {
+  color: var(--accent);
+  display: inline-block;
+  margin-top: 14px;
+}
+.paths .topic-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.paths .learn-card {
+  display: block;
+}
+.paths .path-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--accent);
+}
+.paths .path-link:hover {
+  text-decoration: underline;
+}
+.path-link small {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.lesson-connections {
+  margin-top: 30px;
+}
+.path-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  height: auto;
+}
+.path-chips a {
+  padding: 9px 14px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  font-size: 0.89rem;
+  color: var(--accent);
+  text-decoration: none;
+  min-height: 38px;
+  white-space: normal;
+}
+.path-chips a:hover {
+  background: #e7f4ee;
+}
+.path-chips a[aria-current] {
+  background: var(--accent);
+  color: white;
+}
+.algo-list small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.topic-picker div {
+  width: min(265px, 90vw);
+}
+.pattern-layout select[data-approach] {
+  max-width: 100%;
+}
+@media (max-width: 540px) {
+  .paths .path-link {
+    flex-wrap: wrap;
+  }
+  .pattern-io {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .pattern-io pre {
+    overflow-wrap: anywhere;
+    padding: 8px;
+  }
+  .pattern-practice > button {
+    white-space: normal;
+  }
+}
+#topicView h1 {
+  max-width: 100%;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+}
+#topicView .learning-intro {
+  padding-block: 14px;
+}
+.pattern-tools {
+  margin: 16px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pattern-tools [data-player] {
+  flex: 1 1 395px;
+  min-width: 0;
+}
+.pattern-tools .controls {
+  border: 0;
+  padding: 0;
+}
+.pattern-tools .pattern-code {
+  margin-top: 0;
+}
+.pattern-lane:not(.wide) div {
+  flex: 1 1 0;
+}
+.pattern-lane em {
+  overflow-wrap: anywhere;
+}
+.pattern-lane.wide div {
+  flex: 0 1 auto;
+}
+.pattern-layout label:has([data-approach]) {
+  margin-top: 12px;
+}
+.algo-note summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.drawer-subnav details a {
+  padding-left: 22px;
+  line-height: 1.4;
+}
+@media (max-width: 540px) {
+  .pattern-lane em {
+    font-size: 0.67rem;
+  }
+  .pattern-lane b {
+    font-size: clamp(0.69rem, 3.15vw, 0.88rem);
+  }
+  .pattern-tools [data-source] {
+    width: 100%;
+  }
+  .pattern-tools .pattern-code {
+    width: 100%;
+  }
+  .path-chips a {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+  .path-chips {
+    gap: 5px;
+  }
+}
+
+.window-motion {
+  pointer-events: none;
+  border-radius: 8px;
+  outline: 2px solid #416ea4;
+  background: #507ec213;
+  position: absolute;
+}

@@ -36,6 +36,30 @@ test("Java replay shows elapsed compile time and can be cancelled from the dialo
   await page.addInitScript(() =>
     localStorage.setItem("graphworkLanguage", "java"),
   );
+  // Keep the real compiler and output. Delay delivery after the compiling
+  // event so the elapsed-time UI is observable even on subsecond builds.
+  await page.addInitScript(() => {
+    window.Worker = class extends Worker {
+      timers = [];
+      set onmessage(listener) {
+        let until = 0;
+        super.onmessage = event => {
+          if (event.data.phase === "compiling") {
+            until = performance.now() + 2500;
+            listener(event);
+          } else {
+            const delay = until - performance.now();
+            if (delay > 0) this.timers.push(setTimeout(() => listener(event), delay));
+            else listener(event);
+          }
+        };
+      }
+      terminate() {
+        this.timers.forEach(clearTimeout);
+        super.terminate();
+      }
+    };
+  });
   await page.goto("/#graphs/visualizer/playground");
   await page.getByRole("button", { name: "Run & Visualize" }).click();
   const dialog = page.getByRole("dialog", { name: "Execution replay" });

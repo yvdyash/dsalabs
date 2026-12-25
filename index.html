@@ -13,9 +13,12 @@
     <link rel="stylesheet" href="./styles/workspace.css?v=2" />
     <link rel="stylesheet" href="./styles/playground.css?v=4" />
     <link rel="stylesheet" href="./styles/responsive.css?v=2" />
-    <link rel="stylesheet" href="./styles/learning.css?v=5" />
-    <link rel="stylesheet" href="./styles/dp.css?v=4" />
+    <link rel="stylesheet" href="./styles/learning.css?v=8" />
+    <link rel="stylesheet" href="./styles/dp.css?v=7" />
     <link rel="stylesheet" href="./styles/dp-motion.css?v=2" />
+    <link rel="stylesheet" href="./styles/complexity.css?v=2" />
+    <link rel="stylesheet" href="./styles/library.css?v=3" />
+    <link rel="stylesheet" href="./styles/patterns.css" />
   </head>
   <body>
     <header class="top">
@@ -31,11 +34,7 @@
       <a class="brand" href="#home" aria-label="DSA Labs home"
         ><span class="brand-mark" data-icon="network"></span>DSA Labs</a
       ><span class="nav-rule"></span>
-      <nav aria-label="Main navigation">
-        <a href="#graphs" id="navGuide">Graphs</a>
-        <a href="#math" id="navMath">Math Concepts</a>
-        <a href="#playground" id="navPlayground">Playground</a>
-      </nav>
+      <nav aria-label="Main navigation"></nav>
     </header>
     <dialog id="siteMenu" class="site-drawer" aria-labelledby="siteMenuTitle">
       <div class="dialog-bar">
@@ -46,30 +45,8 @@
       </div>
       <nav aria-label="Quick navigation">
         <a href="#home" data-destination="home">Home</a>
-        <details id="graphsMenu" open>
-          <summary>Graphs</summary>
-          <div class="drawer-subnav">
-            <a href="#graphs" data-destination="graphs">Guide</a>
-            <a href="#graphs/visualizer" data-destination="visualizer"
-              >Visualizer</a
-            >
-          </div>
-        </details>
-        <a href="#playground" data-destination="playground">Playground</a>
-        <details id="mathMenu" open>
-          <summary>Math Concepts</summary>
-          <div class="drawer-subnav">
-            <a href="#math" data-destination="math">Overview</a>
-            <div id="mathDrawerTopics"></div>
-          </div>
-        </details>
-        <details id="dpMenu" open>
-          <summary>Dynamic Programming</summary>
-          <div class="drawer-subnav">
-            <a href="#dp" data-destination="dp">Overview</a>
-            <div id="dpDrawerTopics"></div>
-          </div>
-        </details>
+        <div class="menu-group" data-tools></div>
+        <div class="menu-group" data-lessons></div>
         <a href="#about" data-destination="about">About DSA Labs</a>
       </nav>
     </dialog>
@@ -82,37 +59,100 @@
     </div>
     <main id="homeView"></main>
     <main id="mathView" hidden></main>
+    <main id="topicView" hidden></main>
+    <main id="algorithmsView" hidden></main>
+    <main id="complexityView" hidden></main>
     <main id="dpView" hidden></main>
     <main id="aboutView" hidden>
       <section class="learning-intro">
         <h1>About DSA Labs</h1>
         <p>
-          DSA Labs helps you see what happens between reading an algorithm and
-          getting the answer. Step through a run, inspect the decision that
-          changed the result, and try the same idea on a contest problem.
+          DSA Labs is a browser-based workspace for learning data structures,
+          algorithms, and competitive programming through visual examples and
+          runnable code.
         </p>
       </section>
       <section class="learning-section">
         <h2>Why this project exists</h2>
         <p>
-          The Graph Visualizer shows why a search visits one vertex before
-          another. Math Concepts lets you explore modular division and derive
-          winning positions in a subtraction game. The Playground lets you edit
-          and run C++, Java, and Python examples in your browser.
+          DSA Labs helps you explain why a transition works, see where a program
+          repeats work, and carry that reasoning into a contest problem. Start
+          with a visualizer, change the input, then open the code to see how the
+          same idea is implemented.
         </p>
+      </section>
+      <section class="learning-section">
+        <h2>What you can use today</h2>
+        <div class="topic-grid">
+          <article class="learn-card">
+            <h3>Arrays</h3>
+            <p>Trace two pointers, prefix sums, sliding windows and Kadane’s algorithm. Practice recognizing each pattern in a new setting.</p>
+            <a class="learn-action" href="#arrays">Explore Arrays</a>
+          </article>
+          <article class="learn-card">
+            <h3>Searching and sorting</h3>
+            <p>Find boundaries, search for a feasible answer and combine sorted runs. See what each comparison tells you.</p>
+            <a class="learn-action" href="#searching">Explore Searching and sorting</a>
+          </article>
+          <article class="learn-card">
+            <h3>Recursion and enumeration</h3>
+            <p>Explore choices, count subsets and watch repeated calls become reusable results.</p>
+            <a class="learn-action" href="#recursion">Explore Recursion and enumeration</a>
+          </article>
+          <article class="learn-card">
+            <h3>Graphs</h3>
+            <p>
+              Trace searches, shortest paths, and other graph algorithms on a
+              preset or your own edge list. Read the editorials and try the
+              linked contest problems.
+            </p>
+            <a class="learn-action" href="#graphs">Read the Graphs guide</a>
+          </article>
+          <article class="learn-card">
+            <h3>Math Concepts</h3>
+            <p>
+              Explore why modular division needs an inverse, then play a
+              subtraction game and derive which positions are winning.
+            </p>
+            <a class="learn-action" href="#math">Explore Math Concepts</a>
+          </article>
+          <article class="learn-card">
+            <h3>Dynamic Programming</h3>
+            <p>
+              Follow recursive calls for Factorial and Fibonacci, count routes
+              in Climbing Stairs, and find the cheapest jumps in Frog 1.
+              Compare simple recursion, memoization, and tabulation in code.
+            </p>
+            <a class="learn-action" href="#dp">Explore Dynamic Programming</a>
+          </article>
+          <article class="learn-card" data-library>
+            <h3>Algorithms</h3>
+            <p>Find algorithms by time and space complexity. Try a small input, follow each decision and see why the method works.</p>
+            <a class="learn-action" href="#algorithms">Explore Algorithms</a>
+          </article>
+          <article class="learn-card" data-tool>
+            <h3>Complexity Simulator</h3>
+            <p>Compare algorithm growth against contest time limits and check how much memory an array or DP table needs.</p>
+            <a class="learn-action" href="#complexity">Open Complexity Simulator</a>
+          </article>
+          <article class="learn-card" data-tool>
+            <h3>Playground</h3>
+            <p>
+              Edit and run C++, Java, or Python in your browser. Start with a
+              lesson example or open a local source file. Replay trace events
+              from supported graph programs.
+            </p>
+            <a class="learn-action" href="#playground">Open the Playground</a>
+          </article>
+        </div>
       </section>
       <section class="learning-section">
         <h2>Credits</h2>
         <p>
           Practice links point to the original problem statements on CSES,
-          LeetCode, and Aizu Online Judge.
+          LeetCode, Aizu Online Judge, and AtCoder.
         </p>
       </section>
-      <div class="learning-actions">
-        <a class="learn-action" href="#graphs">Read the Graphs guide</a>
-        <a class="learn-action" href="#math">Explore Math Concepts</a>
-        <a class="learn-action" href="#playground">Open the Playground</a>
-      </div>
     </main>
     <main id="guideView" hidden></main>
     <main id="graphView" hidden>
@@ -286,6 +326,6 @@
         hidden
       ></div>
     </dialog>
-    <script type="module" src="./app.js?v=29"></script>
+    <script type="module" src="./app.js?v=37"></script>
   </body>
 </html>

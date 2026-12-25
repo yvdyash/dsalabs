@@ -8,10 +8,7 @@ export function mountLearningPages() {
       <div><span class="eyebrow">Data structures &amp; algorithms</span>
       <h1>See how algorithms solve problems.</h1>
       <p>Step through an algorithm, understand why it works, then apply it to a real competitive programming problem.</p>
-      <div class="learning-actions">
-        <a class="learn-action" href="#graphs">Explore Graphs</a>
-        <a class="learn-action" href="#math">Explore Math Concepts</a>
-      </div></div>
+      <ul class="home-directory" aria-label="Topics and tools"></ul></div>
       <section class="home-preview" aria-labelledby="homePreviewTitle">
         <h2 id="homePreviewTitle">Live preview · Breadth-first search</h2>
         <div class="hero-graph canvas"></div>
@@ -20,18 +17,10 @@ export function mountLearningPages() {
         <a href="#graphs/visualizer/example/bfs">Open the full BFS visualizer</a>
       </section>
     </section>
-    <section class="learning-section"><h2>Choose a topic</h2>
-      <div class="topic-grid">
-        <div class="learn-card"><h3>Graphs</h3><p>Explore connections, find shortest routes and reason about dependencies.</p><a href="#graphs">Read the Graphs guide</a></div>
-        <div class="learn-card"><h3>Math Concepts</h3><p>See when modular division works and trace the winning moves in a subtraction game.</p><a href="#math">Explore Math Concepts</a></div>
-        <div class="learn-card"><h3>Dynamic Programming</h3><p>Trace Fibonacci and Factorial, then count stair routes and find the cheapest frog jumps.</p><a href="#dp">Explore Dynamic Programming</a></div>
-        <div class="learn-card"><h3>Playground</h3><p>Run C++, Java, or Python in your browser. Load a starter or open a local source file.</p><a href="#playground">Open the Playground</a></div>
-      </div>
-    </section>
     <section class="learning-section"><h2>On the roadmap</h2>
       <div class="topic-grid">
         <article class="learn-card"><h3>Trees</h3><p>Root a tree, trace its traversals, and see how information moves between parents and children.</p></article>
-        <article class="learn-card"><h3>Sequences &amp; Lists</h3><p>Explore arrays, strings, linked lists, stacks, queues, deques, and priority queues.</p></article>
+        <article class="learn-card"><h3>More sequences &amp; lists</h3><p>Explore strings, linked lists, stacks, queues, deques, and priority queues.</p></article>
         <article class="learn-card"><h3>More Dynamic Programming lessons</h3><p>Count grid paths, investigate the order of updates in knapsack, and compare coin change problems.</p></article>
       </div>
     </section>

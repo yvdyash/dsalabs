@@ -1,4 +1,4 @@
-import { mountCodeDialog } from "./code-dialog.js";
+import { mountCodeDialog } from "./code-dialog.js?v=4";
 import { player } from "../ui/player.js?v=2";
 import { approaches } from "./lessons.js";
 import { dpTrace, traceState } from "./trace.js";
@@ -196,13 +196,13 @@ export function mountLesson(host, id, lesson) {
       get(".dp-input-error").textContent = error.message;
     }
   });
-  for (const button of methodButtons) {
-    button.onclick = () => {
-      if (method === button.dataset.method) return;
-      method = button.dataset.method;
-      reset();
-    };
+  function selectMethod(next) {
+    if (!lesson.methods.includes(next) || method === next) return;
+    method = next;
+    reset();
   }
+  for (const button of methodButtons)
+    button.onclick = () => selectMethod(button.dataset.method);
   selector.onchange = playback.pause;
   get("[data-result]").onclick = () => playback.seek(trace.events.length - 1);
   nextCall.onclick = () => {
@@ -215,7 +215,7 @@ export function mountLesson(host, id, lesson) {
   get("[data-code]").onclick = () => {
     playback.pause();
     routes?.stop();
-    codeDialog.open();
+    codeDialog.open(method);
   };
   reset();
   return {
@@ -224,6 +224,9 @@ export function mountLesson(host, id, lesson) {
       routes?.stop();
       codeDialog.close();
     },
-    refresh: playback.pause,
+    refresh(approach) {
+      playback.pause();
+      selectMethod(approach);
+    },
   };
 }

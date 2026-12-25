@@ -1,6 +1,6 @@
 const modules = {
   cpp: () => import("./cpp.js"),
-  java: () => import("./java.js?v=2"),
+  java: () => import("./java.js?v=3"),
   python: () => import("./python.js"),
 };
 export function runtime(id) {

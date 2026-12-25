@@ -1,3 +1,5 @@
+import { addPractice } from "../library/practice.js";
+import { topicProblems } from "../library/topic-problems.js";
 import { modularView } from "./modular-view.js?v=11";
 import { gameView } from "./game-view.js?v=3";
 
@@ -57,6 +59,7 @@ export function mathWorkbench(host) {
       region.className = "math-tool";
       host.append(region);
       mounted.set(active, { region, controller: tools[active].mount(region) });
+      addPractice(region, active, topicProblems[active]);
     }
     for (const [key, { region, controller }] of mounted) {
       region.hidden = key !== active;

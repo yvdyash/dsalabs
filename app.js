@@ -3,15 +3,20 @@ import {
   mountSiteMenu,
   parseRoute,
   updateGraphNavigation,
-} from "./ui/graph-navigation.js?v=11";
+} from "./ui/graph-navigation.js?v=14";
 import { fillIcons } from "./ui/icons.js";
-import { visualizer } from "./ui/visualizer.js?v=3";
-import { playground } from "./playground/index.js?v=8";
-import { warmAfterPaint } from "./runtime/index.js?v=2";
-import { mountLearningPages } from "./ui/learning-pages.js?v=11";
+import { visualizer } from "./ui/visualizer.js?v=4";
+import { playground } from "./playground/index.js?v=10";
+import { warmAfterPaint } from "./runtime/index.js?v=3";
+import { mountLearningPages } from "./ui/learning-pages.js?v=15";
 
-import { mountDp } from "./dp/index.js?v=7";
-import { mathWorkbench } from "./math/index.js?v=11";
+import { mountDp } from "./dp/index.js?v=12";
+import { mathWorkbench } from "./math/index.js?v=12";
+
+import { mountComplexity } from "./complexity/view.js?v=4";
+import { guides, topics } from "./library/topics.js";
+import { mountGuides } from "./library/guides.js";
+import { mountLibrary } from "./library/view.js?v=2";
 
 const el = (id) => document.getElementById(id);
 const homePreview = mountLearningPages();
@@ -21,7 +26,14 @@ const visual = visualizer();
 const editor = playground(el("codeView"), visual.get);
 const math = mathWorkbench(el("mathView"));
 const dp = mountDp(el("dpView"));
+const library = mountLibrary(el("algorithmsView"));
+mountGuides(el("topicView"));
 const pages = {
+  ...Object.fromEntries(
+    guides.map((key) => [key, ["topicView", topics[key].label]]),
+  ),
+  algorithms: ["algorithmsView", "Algorithms"],
+  complexity: ["complexityView", "Complexity Simulator"],
   dp: ["dpView", "Dynamic Programming"],
   math: ["mathView", "Math Concepts"],
   home: ["homeView", "Learn algorithms visually"],
@@ -35,6 +47,8 @@ let previousHash;
 let graphReturnHash;
 let homeVisited = false;
 function route() {
+  if ("showPopover" in HTMLElement.prototype)
+    document.querySelector(".pattern-practice :popover-open")?.hidePopover();
   const hash = location.hash;
   const [page, example, fromGraphs, practice = true] = parseRoute(hash);
   if (previous === "visualizer" && page === "playground" && fromGraphs)
@@ -43,11 +57,16 @@ function route() {
   if (page !== "visualizer") visual.pause();
   if (page !== "home") homePreview.pause();
   if (page !== "math") math.leave();
+  if (page !== "algorithms") library.leave();
   if (page !== "dp") dp.leave();
-  for (const [name, [view]] of Object.entries(pages)) {
-    el(view).hidden = name !== page;
+  for (const [view] of Object.values(pages)) {
+    el(view).hidden = view !== pages[page][0];
   }
 
+  for (const guide of document.querySelectorAll("[data-guide]"))
+    guide.hidden = guide.dataset.guide !== page;
+  if (page === "complexity" && !el("complexityView").firstChild)
+    mountComplexity(el("complexityView"));
   if (page === "home" && !homeVisited) {
     homeVisited = true;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -67,11 +86,19 @@ function route() {
     graphReturnHash = undefined;
   }
   const topic =
-    page === "dp"
-      ? dp.show(example)
-      : page === "math"
-        ? math.show(example)
-        : null;
+    page === "algorithms"
+      ? library.show(
+          example,
+          new URLSearchParams(hash.split("?")[1]).get("topic"),
+        )
+      : page === "dp"
+        ? dp.show(
+            example,
+            new URLSearchParams(hash.split("?")[1]).get("approach"),
+          )
+        : page === "math"
+          ? math.show(example)
+          : null;
   updateGraphNavigation(
     page,
     fromGraphs,
@@ -88,4 +115,5 @@ document
   .forEach((b) => (b.onclick = () => el(b.dataset.close).close()));
 window.addEventListener("hashchange", route);
 route();
-if (previous !== "math" && previous !== "dp") warmAfterPaint();
+if (!["math", "dp", "complexity", "algorithms"].includes(previous))
+  warmAfterPaint();

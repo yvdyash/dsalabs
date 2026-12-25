@@ -1,19 +1,23 @@
 import { mountFibonacciPreview } from "./preview.js";
+import { dpGlossary } from "./glossary.js";
 
 export function mountDpOverview(host, lessons) {
   host.innerHTML = `
-    <section class="dp-introduction">
-      <header class="dp-header">
-        <h1>Dynamic Programming</h1>
-        <p>When different choices lead to the same smaller problem, calculate its answer once and reuse it. Fibonacci gives us a small example where you can see why this changes the amount of work.</p>
-      </header>
-      <div data-dp-preview></div>
-    </section>
+    <header class="dp-header dp-introduction">
+      <h1>Dynamic Programming</h1>
+      <p>Dynamic programming breaks a problem into states and reuses their answers. Learn the vocabulary, then follow one Fibonacci calculation from plain recursion to a bottom-up table.</p>
+    </header>
     <div class="dp-guide">
+      ${dpGlossary}
       <section aria-labelledby="dp-recursion">
         <h2 id="dp-recursion">Start with the recursive calls</h2>
-        <p>What is the fifth Fibonacci term if we start counting at zero? The first two terms are <code>F(0) = 0</code> and <code>F(1) = 1</code>. Every later term adds the previous two, so <code>F(4) = F(3) + F(2)</code>. The computer pauses <code>F(4)</code> while those smaller calls return.</p>
-        <p>Look at the two branches. To find <code>F(3)</code>, the left branch already calculates <code>F(2)</code>. The right branch asks for <code>F(2)</code> again. Ordinary recursion goes through its child calls a second time. Even in this small example, <strong>nine recursive calls cover just five distinct inputs</strong>.</p>
+        <div class="dp-guide-approaches">
+          <div>
+            <p>What is the fifth Fibonacci term if we start counting at zero? The first two terms are <code>F(0) = 0</code> and <code>F(1) = 1</code>. Every later term adds the previous two, so <code>F(4) = F(3) + F(2)</code>. The computer pauses <code>F(4)</code> while those smaller calls return.</p>
+            <p>Look at the two branches. To find <code>F(3)</code>, the left branch already calculates <code>F(2)</code>. The right branch asks for <code>F(2)</code> again. Ordinary recursion goes through its child calls a second time. Even in this small example, <strong>nine recursive calls cover just five distinct inputs</strong>.</p>
+          </div>
+          <div data-dp-preview></div>
+        </div>
         <aside class="dp-guide-note">
           <h3>Compare with factorial</h3>
           <p><code>4!</code> asks only for <code>3!</code>, which asks for <code>2!</code>, then <code>1!</code>, then <code>0! = 1</code>. Each argument appears once. On the way back, each caller multiplies the returned value by its own argument, giving <code>1, 1, 2, 6, 24</code>. Caching won’t save work within that single calculation because every call already has a different input.</p>
@@ -21,9 +25,9 @@ export function mountDpOverview(host, lessons) {
       </section>
 
       <section aria-labelledby="dp-definition">
-        <h2 id="dp-definition">When does dynamic programming help?</h2>
-        <p><strong>Dynamic programming (DP)</strong> solves a problem using answers to smaller problems, called <strong>subproblems</strong>. An input that identifies a subproblem is its <strong>state</strong>. In Fibonacci the state is the index <code>n</code>. The <strong>transition</strong> tells us how to combine the answers for two earlier states. The first two terms are the <strong>base cases</strong> because they can be answered directly.</p>
-        <p>Fibonacci has <strong>overlapping subproblems</strong>. Two different paths through the call tree arrive at the same state. Since all calls to <code>F(2)</code> ask the same question, they can share the same answer. We can use recursion plus a cache to save it on demand, or fill a table in a dependency order.</p>
+        <h2 id="dp-definition">Recognize when dynamic programming helps</h2>
+        <p>Look at a choice you can make and ask whether different sequences of choices can lead to the same remaining question. In Climbing Stairs, taking jumps <code>1 + 1</code> or taking one jump of <code>2</code> leaves you on stair 2. From there, the possible jumps to the top depend only on your current stair. You can count those continuations once and reuse the count.</p>
+        <p>Check that the state records everything that changes the answer. In a grid with a budget for removing obstacles, two routes can arrive at the same cell with different budgets left. The row, column, and remaining budget together identify the subproblem.</p>
       </section>
 
       <section aria-labelledby="dp-approaches">
@@ -52,14 +56,41 @@ export function mountDpOverview(host, lessons) {
         </div>
       </section>
 
+      <section aria-labelledby="dp-choose">
+        <h2 id="dp-choose">Which approach should you reach for?</h2>
+        <p><strong>Start with the recurrence.</strong> Plain recursion is often the easiest way to express your first idea. Write a function that answers one question, list its base cases, then let the smaller calls answer the pieces. Try it on a tiny input until you can explain why every choice is covered.</p>
+        <p><strong>Use top-down DP when the choices are natural to write recursively.</strong> Add a cache when those calls repeat the same states. This is especially handy when the answer only needs a small fraction of the possible states.</p>
+        <p><strong>Use bottom-up DP when the dependencies give you a clear order.</strong> A grid that reads above and left already suggests a row-by-row loop. A loop also avoids a deep call stack and often lets you keep just a row or a few previous values. Work backward through the indices if each state depends on larger indices.</p>
+      </section>
+
+      <section aria-labelledby="dp-derive">
+        <h2 id="dp-derive">Derive a recurrence for grid paths</h2>
+        <p>Start in the top-left corner of a grid and move only right or down. Count the different routes to the bottom-right corner. Think about the <strong>last move</strong> into a cell. It comes from above or from the left, and each route belongs to exactly one of those groups.</p>
+        <div class="dp-guide-approaches dp-grid-example">
+          <ol>
+            <li><strong>State.</strong> <code>ways(r, c)</code> is the number of paths from the start to row <code>r</code>, column <code>c</code>.</li>
+            <li><strong>Base cases.</strong> <code>ways(0, 0) = 1</code> for the empty path. A cell outside the grid contributes zero.</li>
+            <li><strong>Recurrence.</strong> Every other cell uses <code>ways(r, c) = ways(r − 1, c) + ways(r, c − 1)</code>.</li>
+            <li><strong>Order.</strong> Fill each row left to right, starting with the top row. For the last cell, add <code>3 + 3</code> to get <code>6</code>.</li>
+          </ol>
+          <table class="dp-grid-counts">
+            <caption>Path counts for a 3 × 3 grid</caption>
+            <thead><tr><th scope="col">Row</th><th scope="col">Col 0</th><th scope="col">Col 1</th><th scope="col">Col 2</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>1</td><td>1</td><td>1</td></tr>
+              <tr><th scope="row">1</th><td>1</td><td>2</td><td class="dp-grid-dependency">3</td></tr>
+              <tr><th scope="row">2</th><td>1</td><td class="dp-grid-dependency">3</td><td class="dp-grid-answer"><strong>6</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Counting uses addition because every valid route contributes. In <strong>Frog 1</strong>, the question asks for the cheapest route, so compare the total cost of each valid last jump and take the minimum.</p>
+      </section>
+
       <section aria-labelledby="dp-cost">
         <h2 id="dp-cost">Count states to understand the speedup</h2>
         <p>For ordinary Fibonacci recursion, the call count follows <code>T(n) = 1 + T(n−1) + T(n−2)</code>. That grows exponentially. <code>O(2ⁿ)</code> is an upper bound because a call branches at most twice. With memoization or tabulation there are <code>n + 1</code> distinct states and each takes constant work once its dependencies are ready, so both approaches take <strong>O(n) time</strong>.</p>
-        <p>Memoization uses a cache and a call stack. Tabulation can use a full table to show every state, or keep just the last two answers when all you need is the final value.</p>
-        <aside class="dp-guide-note">
-          <h3>Try deriving the state yourself</h3>
-          <p>In a right-and-down grid, ask how many paths finish at one cell. Its last move came from above or from the left, so add the counts from those two cells. Once you can name what one state means and which earlier states it needs, you can decide how to store and evaluate those answers.</p>
-        </aside>
+        <p>A useful estimate is <strong>number of states evaluated × work per state</strong>. Grid paths take constant work per cell, so a grid with <code>R</code> rows and <code>C</code> columns takes <code>O(R × C)</code> time. If a transition tries <code>K</code> choices at each cell, account for that extra work.</p>
+        <p>Include storage as well. Memoized Fibonacci uses <code>O(n)</code> space for its cache and up to <code>O(n)</code> for its call stack. A bottom-up version can keep two previous values and use <code>O(1)</code> auxiliary space when only the final term is needed.</p>
       </section>
     </div>
 

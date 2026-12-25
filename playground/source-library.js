@@ -1,3 +1,4 @@
+import { essentials } from "../library/essentials/index.js";
 import { dpLanguages } from "../dp/examples.js";
 import { lessons } from "../dp/lessons.js?v=2";
 import { mathExamples, mathFilename } from "./math-examples.js?v=2";
@@ -59,6 +60,12 @@ export function showLibrary(dialog, language, choose) {
     ...graphEntries,
     ...mathEntries,
     ...dpEntries,
+    ...Object.entries(essentials).map(([id, lesson]) => [
+      "pattern-" + id,
+      lesson.title,
+      "Arrays and searching",
+      dpLanguages[language].filename,
+    ]),
   ]) {
     if (!groups.has(category)) {
       const section = document.createElement("section");

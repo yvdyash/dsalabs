@@ -1,6 +1,8 @@
-import { mountDpOverview } from "./overview.js?v=3";
+import { addPractice } from "../library/practice.js";
+import { topicProblems } from "../library/topic-problems.js";
+import { mountDpOverview } from "./overview.js?v=4";
 import { lessons } from "./lessons.js?v=3";
-import { mountLesson } from "./view.js?v=5";
+import { mountLesson } from "./view.js?v=9";
 
 const lessonLinks = Object.entries(lessons)
   .map(([id, { title }]) => `<a href="#dp/${id}">${title}</a>`)
@@ -20,7 +22,7 @@ export function mountDp(host) {
     leave() {
       active?.pause();
     },
-    show(id) {
+    show(id, approach) {
       active?.pause();
       const lesson = Object.hasOwn(lessons, id) ? lessons[id] : null;
       overview.hidden = !!lesson;
@@ -34,11 +36,12 @@ export function mountDp(host) {
         const region = document.createElement("section");
         host.append(region);
         mounted.set(id, { region, ...mountLesson(region, id, lesson) });
+        addPractice(region, id, topicProblems[id]);
       }
       for (const [key, { region }] of mounted)
         region.hidden = !lesson || key !== id;
       active = lesson ? mounted.get(id) : null;
-      active?.refresh();
+      active?.refresh(approach);
       return lesson ? { id, title: lesson.title } : null;
     },
   };

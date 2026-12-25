@@ -1,5 +1,9 @@
+import { guides, topics } from "../library/topics.js";
 export const graphRoutes = {
+  ...Object.fromEntries(guides.map(key => [key, "#" + key])),
   home: "#home",
+  algorithms: "#algorithms",
+  complexity: "#complexity",
   about: "#about",
   math: "#math",
   dp: "#dp",
@@ -10,7 +14,10 @@ export const graphRoutes = {
 };
 
 const labels = {
+  ...Object.fromEntries(guides.map(key => [key, topics[key].label])),
   home: "DSA Labs",
+  algorithms: "Algorithms",
+  complexity: "Complexity Simulator",
   about: "About DSA Labs",
   math: "Math Concepts",
   dp: "Dynamic Programming",
@@ -21,10 +28,11 @@ const labels = {
 
 export function parseRoute(hash) {
   const [topic, child, leaf, sample] = hash.slice(1).split("?")[0].split("/");
-  if (topic === "math" || topic === "dp") return [topic, child];
+  if (["math", "dp", "algorithms"].includes(topic)) return [topic, child];
   if (topic === "graphwork") return ["visualizer", child];
   if (topic === "playground") return [topic, child];
-  if (topic === "about") return [topic];
+  if (guides.includes(topic)) return [topic];
+  if (topic === "about" || topic === "complexity") return [topic];
   if (topic !== "graphs") return ["home"];
   if (!["visualizer", "graphwork"].includes(child)) return ["graphs"];
   if (leaf === "example") return ["visualizer", sample, true, false];
@@ -35,6 +43,52 @@ export function parseRoute(hash) {
 
 export function mountSiteMenu() {
   const menu = document.querySelector("#siteMenu");
+  const tools = menu.querySelector("[data-tools]");
+  const lessons = menu.querySelector("[data-lessons]");
+  tools.innerHTML = '<h3>Tools</h3>';
+  lessons.innerHTML = '<h3>Learn</h3>';
+  const header = document.querySelector(".top nav");
+  header.innerHTML = `<details class="topic-picker"><summary>Topics</summary><div></div></details>`;
+  const picker = header.querySelector("details");
+  document.addEventListener("click", event => {
+    if (!picker.contains(event.target) || event.target.closest("a")) picker.open = false;
+  });
+  header.addEventListener("keydown", event => {
+    if (event.key === "Escape" && picker.open) {
+      picker.open = false;
+      picker.querySelector("summary").focus();
+    }
+  });
+  const directory = document.querySelector(".home-directory");
+
+  // The static About cards are the shared directory of published sections.
+  for (const card of document.querySelectorAll("#aboutView .topic-grid article")) {
+    const name = card.querySelector("h3").textContent;
+    const route = card.querySelector("a").hash;
+    const key = route.slice(1);
+    const link = `<a href="${route}" data-destination="${key}">${name}</a>`;
+    const global = card.hasAttribute("data-tool") || card.hasAttribute("data-library");
+    const destination = global ? header : picker.querySelector("div");
+    destination.insertAdjacentHTML("beforeend", link);
+    if (card.hasAttribute("data-library")) lessons.insertAdjacentHTML("beforeend", link);
+    const action = card.hasAttribute("data-tool") ? "Open" : "Explore";
+    directory?.insertAdjacentHTML("beforeend",
+      `<li><a href="${route}">${action} ${name}<span aria-hidden="true">→</span></a></li>`);
+    if (card.hasAttribute("data-tool")) {
+      tools.insertAdjacentHTML("beforeend", link);
+      continue;
+    }
+    if (card.hasAttribute("data-library")) continue;
+    const graph = key === "graphs";
+    lessons.insertAdjacentHTML("beforeend", `
+      <details id="${key}Menu" ${guides.includes(key) ? "" : "open"}>
+        <summary>${name}</summary>
+        <div class="drawer-subnav">
+          <a href="${route}" data-destination="${key}">${graph ? "Guide" : "Overview"}</a>
+          ${graph ? '<a href="#graphs/visualizer" data-destination="visualizer">Visualizer</a>' : `<div id="${key}DrawerTopics"></div>`}
+        </div>
+      </details>`);
+  }
   document.querySelector("#openSiteMenu").onclick = () => menu.showModal();
   document.querySelector("#closeSiteMenu").onclick = () => menu.close();
   menu.querySelector("nav").addEventListener("click", (event) => {
@@ -55,16 +109,9 @@ export function updateGraphNavigation(page, fromGraphs, topic, returnHash) {
   const inGraphs = page === "graphs" || page === "visualizer" || !!fromGraphs;
   const currentPage =
     topic || (fromGraphs && page === "playground") ? null : page;
-  for (const [id, key, active] of [
-    ["navGuide", "graphs", inGraphs],
-    ["navMath", "math", page === "math"],
-    ["navPlayground", "playground", page === "playground"],
-  ]) {
-    const link = document.getElementById(id);
-    link.classList.toggle(
-      "active",
-      active && (key !== "graphs" || page !== "playground"),
-    );
+  for (const link of document.querySelectorAll(".top nav a")) {
+    const key = link.dataset.destination;
+    link.classList.toggle("active", key === page || (key === "graphs" && page === "visualizer"));
     if (key === currentPage) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
@@ -82,6 +129,12 @@ export function updateGraphNavigation(page, fromGraphs, topic, returnHash) {
       link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  for (const link of document.querySelectorAll(".drawer-subnav details a")) {
+    if (page === "algorithms" && topic && link.hash === "#algorithms/" + topic.id) {
+      link.setAttribute("aria-current","page");
+    } else link.removeAttribute("aria-current");
+  }
+  if (guides.includes(page)) document.querySelector("#" + page + "Menu").open = true;
   if (inGraphs) document.querySelector("#graphsMenu").open = true;
   if (page === "math") document.querySelector("#mathMenu").open = true;
   if (page === "dp") document.querySelector("#dpMenu").open = true;
@@ -93,7 +146,7 @@ export function updateGraphNavigation(page, fromGraphs, topic, returnHash) {
   if (inGraphs) path.push("graphs");
   if (page === "visualizer" || (fromGraphs && page === "playground"))
     path.push("visualizer");
-  if (["playground", "about", "math", "dp"].includes(page)) path.push(page);
+  if ([...guides, "playground", "about", "math", "dp", "complexity", "algorithms"].includes(page)) path.push(page);
   breadcrumb.innerHTML = path
     .map((key) => {
       const href =

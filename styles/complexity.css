@@ -1,0 +1,214 @@
+.sim-heading h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  margin-bottom: 10px;
+}
+.sim-heading p, .simulator p {
+  line-height: 1.55;
+  color: var(--muted);
+}
+.simulator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 20px;
+}
+.sim-presets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sim-presets button:last-child {
+  margin-left: auto;
+}
+.simulator section {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(14px, 2vw, 24px);
+  min-width: 0;
+}
+.simulator h2 {
+  margin-bottom: 12px;
+}
+.sim-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.sim-fields label, .sim-fields input, .sim-fields select {
+  min-width: 0;
+  width: 100%;
+}
+.sim-fields input, .sim-fields select {
+  padding: 8px;
+  border-radius: 7px;
+  border: 1px solid #bdccc5;
+  font: inherit;
+  min-height: 40px;
+}
+.sim-fields input:invalid {
+  border-color: #b33f27;
+}
+.sim-sync, .sim-slider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.sim-slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.simulator .sim-summary {
+  background: #eaf5ef;
+  color: #164637;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.sim-scale, .sim-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sim-scale, .sim-row small, .simulator .sim-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.sim-row small {
+  display: block;
+  margin-top: 3px;
+}
+.sim-row, .sim-memory {
+  --meter: var(--accent);
+  overflow-wrap: anywhere;
+}
+.simulator .over {
+  --meter: #b3441c;
+}
+.sim-row > div:last-child small, .sim-memory small {
+  color: var(--meter);
+}
+.sim-track {
+  position: relative;
+  height: 9px;
+  background: #edf1ef;
+  margin-top: 6px;
+  border-radius: 4px;
+}
+.sim-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--meter);
+}
+.sim-row .sim-track::after {
+  content: "";
+  position: absolute;
+  left: 80%;
+  top: -3px;
+  height: 15px;
+  border-left: 2px solid #263d37;
+}
+.sim-memory {
+  margin: 20px 0;
+}
+.sim-memory > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sim-memory .sim-track {
+  height: 14px;
+  margin: 8px 0;
+}
+.simulator .sim-note, .simulator details {
+  margin-top: 14px;
+}
+.simulator summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+.simulator details p {
+  margin-top: 10px;
+}
+@media (min-width: 1250px) {
+  .simulator section:first-of-type .sim-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+  }
+}
+@media (max-width: 960px) {
+  .simulator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .sim-row, .sim-scale {
+    font-size: 0.78rem;
+    gap: 6px;
+    grid-template-columns: 1fr 1.2fr 1fr;
+  }
+  .sim-row small, .sim-scale {
+    font-size: 0.72rem;
+  }
+  .sim-fields {
+    align-items: end;
+  }
+}
+.simulator canvas {
+  display: block;
+  width: 100%;
+  height: 168px;
+  margin-top: 12px;
+}
+.sim-examples-trigger {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: .78rem;
+  min-height: 26px;
+  text-underline-offset: 3px;
+}
+.sim-examples-trigger:hover, .sim-examples-trigger:has(+ :popover-open) {
+  text-decoration: underline;
+}
+.sim-examples {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  width: min(330px, 83vw);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  color: #153b32;
+  box-shadow: 0 8px 32px #17382e25;
+  font-size: .86rem;
+}
+.sim-examples b { display: block; padding: 9px; }
+.sim-examples a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 9px;
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 7px;
+}
+.sim-examples a:hover, .sim-examples a:focus-visible { background: #edf7f2; }
+.sim-examples span { color: var(--muted); white-space: nowrap; font-size: .75rem; }

@@ -7,13 +7,43 @@ export const dpLanguages = {
   python: { label: "Python 3", filename: "main.py" },
 };
 
-const formats = {
-  factorial: "Enter one integer n from 0 to 20.",
-  fibonacci: "Enter one zero-based index n from 0 to 92.",
-  stairs: "Enter the number of stairs from 0 to 45.",
-  "frog-1":
-    "Enter the number of stones (2–100,000) on the first line and the space-separated heights on the second.",
+export const dpCodeApproaches = {
+  recursive: {
+    label: "Simple recursion",
+    description:
+      "Start with the base case and translate the recurrence directly into calls.",
+  },
+  memo: {
+    label: "Memoization",
+    description:
+      "Keep the same base case and recursive calls. Check the cache before computing a state, then store its answer.",
+  },
+  table: {
+    label: "Tabulation",
+    description:
+      "Fill the table from the base cases upward so every dependency is ready when you read it.",
+  },
 };
+
+const limits = {
+  factorial: { recursive: 20, memo: 20, table: 20 },
+  fibonacci: { recursive: 30, memo: 92, table: 92 },
+  stairs: { recursive: 30, memo: 45, table: 45 },
+  "frog-1": { recursive: 25, memo: 500, table: 100_000 },
+};
+
+export function dpCodeApproach(value) {
+  return Object.hasOwn(dpCodeApproaches, value) ? value : "table";
+}
+
+export function dpInputFormat(id, approach) {
+  const max = limits[id][approach].toLocaleString("en-US");
+  if (id === "frog-1")
+    return `Enter the number of stones (2–${max}) on the first line and the space-separated heights on the second.`;
+  if (id === "fibonacci") return `Enter a zero-based index from 0 to ${max}.`;
+  if (id === "stairs") return `Enter the number of stairs from 0 to ${max}.`;
+  return `Enter one integer n from 0 to ${max}.`;
+}
 
 export function hasDpExample(id) {
   return (
@@ -23,8 +53,12 @@ export function hasDpExample(id) {
   );
 }
 
-export function dpPlaygroundLink(id, language, input) {
-  const params = new URLSearchParams({ lang: language, input: String(input) });
+export function dpPlaygroundLink(id, language, input, approach) {
+  const params = new URLSearchParams({
+    lang: language,
+    input: String(input),
+    approach: dpCodeApproach(approach),
+  });
   return `#playground/dp-${id}?${params}`;
 }
 
@@ -43,22 +77,24 @@ function exampleInput(lesson, custom) {
     : lesson.initial;
 }
 
-export async function loadDpExample(id, language, custom) {
+export async function loadDpExample(id, language, custom, approach = "table") {
   const lesson = lessons[id];
   const input = exampleInput(lesson, custom);
   const filename = dpLanguages[language].filename;
+  const folder = approach === "table" ? id : `${id}/${approach}`;
   const response = await fetch(
-    new URL(`../starters/dp/${id}/${filename}`, import.meta.url),
+    new URL(`../starters/dp/${folder}/${filename}?v=2`, import.meta.url),
   );
   if (!response.ok) throw new Error("Could not load this DP starter.");
   return {
     title: lesson.title,
+    approach: dpCodeApproaches[approach].label,
     filename,
     code: await response.text(),
     stdin: Array.isArray(input)
       ? `${input.length}\n${input.join(" ")}\n`
       : `${input}\n`,
-    format: formats[id],
+    format: dpInputFormat(id, approach),
     returnHash: "#dp/" + id,
   };
 }

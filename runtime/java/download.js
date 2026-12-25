@@ -1,4 +1,4 @@
-import { assets } from "./assets.js?v=2";
+import { assets } from "./assets.js?v=3";
 const upstream = "https://theseus-rs.github.io/ristretto/";
 let pending;
 

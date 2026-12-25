@@ -1,3 +1,5 @@
+import { addPractice } from "../library/practice.js";
+import { graphProblems } from "../library/graph-problems.js";
 import { algorithmSummaries } from "../content/algorithm-summaries.js";
 import { graphRoutes } from "./graph-navigation.js";
 import { renderPracticeContext } from "./practice-context.js?v=2";
@@ -40,8 +42,15 @@ export function visualizer() {
     draw?.(frame);
     inspect(frame, catalog[algorithm.value][2], graph.nodes);
   });
+  const practice = document.createElement("div");
+  el("graphView").append(practice);
   function rebuild(auto = false) {
     const { algo, source, target } = get();
+    if (practice.dataset.algo !== algo) {
+      practice.dataset.algo = algo;
+      practice.replaceChildren();
+      addPractice(practice, algo, graphProblems[algo]);
+    }
     el("algorithmSummary").textContent = algorithmSummaries[algo];
     issue = incompatibility(algo, graph);
     el("incompatible").hidden = !issue;

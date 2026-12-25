@@ -14,6 +14,28 @@
 | Modular Arithmetic | Formula guide, worked example on counting pairs, custom linear congruences and presets, interactive multiplication map, solution and inverse results, and step-by-step Extended Euclid and Fermat traces. Three Playground examples cover a contest prime, a composite modulus, and a case without an inverse. |
 | Game Theory | Play a subtraction game against the computer with a configurable pile and move set. View the move history and step through the dynamic-programming table to see which positions are winning and which moves lead to losing positions. |
 
+### Algorithm directory and complexity simulator
+
+The header groups subject areas under **Topics**. Algorithms, Complexity Simulator and Playground remain directly reachable as the list of subjects grows. The About cards supply the home directory, topic menu and drawer.
+
+```mermaid
+flowchart LR
+  A["Complexity Simulator"] -->|Select Examples| B["Matching algorithms"]
+  C["Algorithms"] -->|Search by task, time and space| B
+  B --> D["Array or number lesson"]
+  B --> E["Graph visualizer with preset"]
+  B --> F["DP lesson in tabulation mode"]
+  D --> G["Change input and replay"]
+```
+
+The shared index in `library/catalog.js` records the task, time bound (including labeled average costs), auxiliary space and destination of each implementation. Simulator links match the same growth expression. Graph-specific bounds retain V and E. Learners can compare algorithms with the same growth but different purposes, such as sorting and counting inversions.
+
+The ordered groups in `library/topics.js` assign each lesson to one or more guides. The catalog and guide cards resolve the same IDs. For instance, Kadane’s algorithm appears in Arrays and Dynamic Programming. Use `#algorithms?topic=arrays` to link to the filtered directory.
+
+A Phase 1 lesson in `library/essentials/` owns its validation, example, decision trace, comparison counts, editorial and two practice cases. Register it in `library/essentials/index.js`, add its ID to the appropriate topic groups and place standalone files in `starters/essentials/<id>/`. The final trace frame carries an answer for the browser tests to compare with the output of all three languages. Playback reads reference snapshots. The Playground receives the applied input and returns to the lesson with its current position preserved.
+
+For a basic single-array lesson, start with the catalog entry, choose a small problem and a default input, then write the decision rule, justification, cost and a variation in `library/lessons.js`. Supply deterministic frames through `library/traces.js`. The player reads snapshots when stepping backward or seeking. Snapshot storage belongs to the teaching interface and is excluded from the algorithm's space bound. Test a normal case and a boundary case before linking the lesson.
+
 ### Graph algorithm catalog
 
 | Algorithm | What the trace shows |
