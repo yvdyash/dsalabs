@@ -1,5 +1,37 @@
 // Each question uses its own example so it still makes sense after an input edit.
 export const checks = {
+  "next-greater": [
+    "index stack monotonic",
+    1,
+    "For [4, 4, 6], which index first beats the initial 4?",
+    "1",
+    "2",
+    "Index 1 ties the original reading. Both 4s wait for the 6 at index 2.",
+  ],
+  "stock-span": [
+    "index stack monotonic",
+    0,
+    "What is the last span for prices [8, 4, 4, 6]?",
+    "3",
+    "2",
+    "Include today as well as the two earlier 4s. Day 0 blocks the span, so the length is 3 − 0.",
+  ],
+  "window-maximum": [
+    "contiguous deque monotonic",
+    1,
+    "With window size 3, which 7 should stay when processing [7, 2, 7]?",
+    "The older 7",
+    "The newer 7",
+    "The new 7 matches the old maximum and stays in the window longer. Removing both the 2 and the older 7 leaves one candidate.",
+  ],
+  histogram: [
+    "stack monotonic area",
+    0,
+    "In heights [1, 4, 5, 2], what is the widest rectangle at height 4?",
+    "Two bars",
+    "Three bars",
+    "Only the two middle bars reach height 4. The bars on either side stop the expansion, giving area 2 × 4 = 8.",
+  ],
   linear: [
     "index cost",
     0,

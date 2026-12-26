@@ -13,6 +13,11 @@ import { kadane } from "./kadane.js";
 import { mergeLists } from "./merge.js";
 import { twoSum, sortedSum } from "./pairs.js";
 
+import { nextGreater } from "../monotonic/next-greater.js";
+import { stockSpan } from "../monotonic/stock-span.js";
+import { windowMaximum } from "../monotonic/window.js";
+import { histogram } from "../monotonic/histogram.js";
+
 export const essentials = {
   kadane,
   "merge-lists": mergeLists,
@@ -21,6 +26,10 @@ export const essentials = {
   "prefix-sum": prefix,
   "fixed-window": fixed,
   "variable-window": variable,
+  "next-greater": nextGreater,
+  "stock-span": stockSpan,
+  "window-maximum": windowMaximum,
+  histogram,
   "sort-colors": partition,
   majority,
   "remove-duplicates": unique,

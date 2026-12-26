@@ -4,13 +4,13 @@ import { mountSource, sampleInput } from "./code.js";
 import { player } from "../../ui/player.js";
 import { addPractice } from "../practice.js";
 
-function lane({ label, items, pointers, span, marked }) {
+function lane({ label, items, pointers, span, marked, captions, values }) {
   const inside = ([l, r], i) => i >= l && i <= r;
   const cells = items.map((value, i) => {
     const tags = Object.keys(pointers).filter((k) => pointers[k] === i);
     const color = inside(marked, i) ? "kept" : inside(span, i) ? "window" : "";
     return `<div class="${color} ${tags.length ? "probe" : ""}">
-      <small>${i}</small><b>${value}</b><em>${tags.join(" / ")}</em></div>`;
+      <small>${captions?.[i] ?? i}</small><b>${values?.[i] ?? value}</b><em>${tags.join(" / ")}</em></div>`;
   });
   const wide = items.some((x) => String(x).length > 4);
   return `<section><h3>${label}</h3><div class="pattern-lane ${wide ? "wide" : ""}">${cells.join("") || "<small>Empty</small>"}</div></section>`;
@@ -98,7 +98,7 @@ export function mountPattern(host, entry, lesson) {
       : lesson.run;
     const frames = run(...current);
     const [a, , b] = current;
-    scene = lesson.scene?.(a, frames, b);
+    scene = lesson.chart?.(a) ?? lesson.scene?.(a, frames, b);
     const rows = lesson.stdin
       ? []
       : [row(lesson.firstLabel || (Array.isArray(b) ? "List A" : "Input"), a)];
@@ -124,6 +124,7 @@ export function mountPattern(host, entry, lesson) {
       },
       ...frames,
     ]);
+    return frames;
   }
   if (approach) approach.onchange = animate;
   mountSource(get("[data-source]"), id, () => applied, playback);
@@ -141,8 +142,8 @@ export function mountPattern(host, entry, lesson) {
       current = [a, t, b];
       applied = sampleInput(lesson, a, t, b);
       get('[role="alert"]').textContent = "";
-      animate();
-      const comparisons = lesson.compare?.(a, t, b);
+      const frames = animate();
+      const comparisons = lesson.compare?.(a, t, b, frames);
       if (comparisons) {
         get("[data-comparison]").innerHTML =
           `<h2>Compare on this input</h2><small>Counting ${lesson.unit} on the applied input. The bars show how much work each approach does.</small>` +

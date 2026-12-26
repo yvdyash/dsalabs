@@ -46,6 +46,10 @@ For a basic single-array lesson, start with the catalog entry, choose a small pr
 4. For a basic simulation add a worked example, pseudocode and a specific mistake in `learning/recipes.js`. For a graph editorial pair the intuition with a cost derivation in `learning/graph-reasoning.js`.
 5. Run `npm run test:browser -- tests/browser/learning.spec.js tests/browser/essentials.spec.js`. Inspect the numerical reasoning separately. UI tests verify the configured answer and feedback, so an incorrect answer key also needs human review.
 
+### Monotonic stacks and deques
+
+The four lessons in `library/monotonic/` keep the algorithm state as indices. The shared history helper copies the candidate indices and output cells at each decision, so moving the timeline backward restores earlier results. The bar chart uses a common zero line for signed input. Histogram frames also carry the exact left edge, width and height of the rectangle being evaluated. The comparison meter counts value comparisons made while testing removals, separately from expiration checks. The time and space labels describe the executable contest implementations. Recording snapshots and rendering the bounded visual examples require additional work.
+
 ### Factorial growth and backtracking
 
 The simulator evaluates log₁₀(n!) by adding logs for small inputs and applying the first corrected Stirling approximation from 256 onward. No factorial-size array is built. The interactive comparison in `library/factorial/growth.js` uses exact BigInt counts through 20!.

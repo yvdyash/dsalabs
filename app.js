@@ -13,7 +13,7 @@ import { mountLearningPages } from "./ui/learning-pages.js?v=15";
 import { mountDp } from "./dp/index.js?v=13";
 import { mathWorkbench } from "./math/index.js?v=12";
 
-import { mountComplexity } from "./complexity/view.js?v=5";
+import { mountComplexity } from "./complexity/view.js?v=6";
 import { guides, topics } from "./library/topics.js";
 import { mountGuides } from "./library/guides.js";
 import { mountLibrary } from "./library/view.js?v=3";

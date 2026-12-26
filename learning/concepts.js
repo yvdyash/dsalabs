@@ -1,5 +1,13 @@
 // Plain-language definitions stay available without leaving the current example.
 export const concepts = {
+  monotonic: [
+    "Monotonic order",
+    "A sequence is monotonic when it moves in only one direction. The values 8, 5, 5, 2 never increase. For strictly decreasing order, ties must also go. Store positions so you can recover each value and its distance from the current item.",
+  ],
+  area: [
+    "Width and area",
+    "Bars 2 through 4 occupy three slots because both ends count. At height 5, their rectangle has area 3 × 5 = 15. If one bar is only 2 tall, the entire rectangle must fit below 2.",
+  ],
   index: [
     "Array index",
     "An array stores values in numbered slots. With zero-based numbering, [8, 3, 6] has indices 0, 1 and 2. The value a[1] is 3. For n items the last valid index is n − 1.",

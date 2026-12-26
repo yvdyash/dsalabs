@@ -21,6 +21,11 @@ export const topics = {
         ["prefix-sum", "fixed-window", "variable-window", "kadane"],
       ],
       [
+        "Monotonic stacks and deques",
+        "Start with the next higher value. Then find a barrier to the left, keep a moving maximum and measure a rectangle.",
+        ["next-greater", "stock-span", "window-maximum", "histogram"],
+      ],
+      [
         "Rearrange in place",
         "Keep track of the part already finished and the part that remains unread.",
         ["remove-duplicates", "sort-colors", "rotate"],

@@ -1,6 +1,6 @@
 # DSA Labs
 
-DSA Labs is a static learning workspace for data structures, algorithms, and competitive programming. Browse 47 entries by topic or complexity. The 14 array and search lessons and five factorial search lessons include editable step-by-step examples, approach comparisons and three language starters per lesson. Every catalog entry has two practice problems with worked sample cases. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
+DSA Labs is a static learning workspace for data structures, algorithms, and competitive programming. Browse 51 entries by topic or complexity. The 18 array and search lessons and five factorial search lessons include editable step-by-step examples, approach comparisons and three language starters per lesson. Every catalog entry has two practice problems with worked sample cases. Use the Graph Visualizer to step through nine graph algorithms, then read the editorials and try related judge problems. Math Concepts covers modular arithmetic and subtraction games. Dynamic Programming covers Factorial, Fibonacci, Climbing Stairs, and Frog 1, with interactive traces and runnable code. The Playground runs editable C++17, Java 17, and Python 3 examples in the browser.
 
 ## First visit
 
@@ -12,6 +12,17 @@ A data structure organizes information. An algorithm describes the steps to solv
 4. **Test your understanding.** Expand **Before you start** for unfamiliar terms. Answer **Check your reasoning** and try again after reading the feedback. Under **Spot the pattern**, propose a solution before opening either worked problem.
 
 Continue with `#recursion` and `#dp/fibonacci` to see repeated calls, `#graphs` to model connections, or `#math/modular` for problems that ask for a remainder. The 13 introductory simulations include pseudocode, a language-independent outline you can translate yourself. Lessons with runnable examples link to the Playground.
+
+### From one scan to a monotonic stack
+
+Open **Arrays → Monotonic stacks and deques**. Keep the same input, such as `4 2 2 5 1 6 3`, across these four lessons and compare what happens to the second 2.
+
+| Lesson | Question to ask before pressing Next |
+|---|---|
+| `#algorithms/next-greater` | Can an equal reading resolve the earlier one? Look for the first strictly higher value. |
+| `#algorithms/stock-span` | Can an equal price block the span? Find the nearest strictly higher price to the left. |
+| `#algorithms/window-maximum` | Which equal candidate stays in the window longer? Watch expiration at the front and replacement at the back. |
+| `#algorithms/histogram` | Which equal bar can eventually cover both positions? Watch the outline expand when a lower bar arrives. |
 
 ## Architecture
 
@@ -57,6 +68,7 @@ For the browser tests, use Node.js 20 or later. Run `npm ci` and `npx playwright
 | Directory | Responsibility |
 |---|---|
 | `learning/` | Beginner examples, prerequisite definitions, reasoning checks, graph explanations and pseudocode. |
+| `library/monotonic/` | Stack and deque traces, bar chart and rectangle overlay. |
 | `library/factorial/` | Permutations, next permutation, traveling salesperson, assignment and N-Queens lessons. |
 | `library/` | Shared catalog, topic paths, lesson player and practice questions. |
 | `library/essentials/` | Array and searching lessons, custom simulations, comparisons and code dialog. |

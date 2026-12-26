@@ -1,14 +1,15 @@
 import { examplesFor } from "../library/catalog.js";
-import { drawGrowth } from "./growth.js";
-import { storage, timeEstimates } from "./model.js";
+import { colors, drawGrowth } from "./growth.js?v=2";
+import { storage, timeEstimates } from "./model.js?v=2";
 
 const number = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 });
 const format = value => number.format(value);
 
-function magnitude(log) {
-  if (log >= -3 && log < 10) return format(10 ** log);
+function magnitude(log, unit = "") {
+  if (log >= 18) return "Very large";
+  if (log >= -3 && log < 10) return format(10 ** log) + unit;
   const exponent = Math.floor(log);
-  return `${format(10 ** (log - exponent))} × 10<sup>${exponent.toLocaleString("en-US")}</sup>`;
+  return `${format(10 ** (log - exponent))} × 10<sup>${exponent.toLocaleString("en-US")}</sup>${unit}`;
 }
 
 function size(bytes) {
@@ -31,19 +32,22 @@ const presets = [
   ["One large array", 100000, 1, 1, 100000, 1, 4],
   ["Grid DP", 5000, 1, 2, 5000, 5000, 8],
   ["Many test cases", 1000, 100, 1, 1000, 1000, 4],
-  ["Permutation search", 10, 1, 1, 10, 1, 4],
-  ["Subset search", 24, 1, 1, 16777216, 1, 8],
+  ["Permutation search · O(n!)", 10, 1, 1, 10, 1, 4],
+  ["Subset search · O(2ⁿ)", 24, 1, 1, 16777216, 1, 8],
 ];
 
 function renderTime(target, { n, cases, seconds, rate }) {
   const estimates = timeEstimates(n, cases, seconds, rate);
   target.innerHTML = `
     <p class="sim-summary">Budget <strong>${format(seconds * rate * 1e6)} operations</strong> across ${cases.toLocaleString("en-US")} test case${cases === 1 ? "" : "s"}</p>
+    <div class="sim-legend" role="group" aria-label="Jump to a growth estimate">
+      ${estimates.map(({name}, i) => `<button type="button" style="--curve:${colors[i]}" data-growth="${i}" aria-label="Jump to ${name} estimate">${name}</button>`).join("")}
+    </div>
     <canvas aria-hidden="true"></canvas>
-    <p class="sim-note">Operations ↑ · Input size → · Both axes use powers of ten. The solid line marks n and the dashed line marks the budget. Match each curve to its color below.</p>
+    <p class="sim-note">Operations ↑ · Input size → · Both axes use powers of ten. The solid line marks n and the dashed line marks the budget. Select a growth rate above to jump to its estimate.</p>
     <div class="sim-scale"><span>Growth</span><span>Estimated operations</span><span>Estimated time</span></div>
     ${estimates.map(({name, example, logWork, logRatio, fits}, index) => `
-      <div class="sim-row ${fits ? "" : "over"}">
+      <div class="sim-row ${fits ? "" : "over"}" style="--curve:${colors[index]}">
         <div><strong>${name}</strong><small>${example}</small>
           <button type="button" class="sim-examples-trigger" popovertarget="examples-${index}" aria-label="Examples for ${name}">Examples</button>
           <div popover id="examples-${index}" class="sim-examples">
@@ -54,10 +58,10 @@ function renderTime(target, { n, cases, seconds, rate }) {
         <div>${name === "O(n!)" && logWork < 12 ? Math.round(10 ** logWork).toLocaleString("en-US") : magnitude(logWork)}
           <div class="sim-track"><i style="width:${Math.min(100, (logWork + 1) / (Math.log10(seconds * rate * 1e6) + 1) * 80)}%"></i></div>
         </div>
-        <div>${magnitude(logRatio + Math.log10(seconds))} s<small>${fits ? "Within budget" : "Over budget"}</small></div>
+        <div>${magnitude(logRatio + Math.log10(seconds), " s")}<small>${fits ? "Within budget" : "Over budget"}</small></div>
       </div>`).join("")}
     <p class="sim-note"><b>Why does n! climb so fast?</b> Every new item can occupy any position in an existing ordering. Going from ${n.toLocaleString("en-US")} to ${(n+1).toLocaleString("en-US")} items multiplies the number of orders by ${(n+1).toLocaleString("en-US")}. The number of subsets only doubles. The estimate counts one operation per full order. Writing every item takes extra work. <a href="#algorithms/permutations">Watch the choices branch →</a></p>
-    <p class="sim-note">The vertical tick marks your time limit. Bars use a logarithmic scale and stop at the right edge. The numbers show the full estimate.</p>`;
+    <p class="sim-note">The vertical tick marks your time limit. Bars use a logarithmic scale and stop at the right edge. “Very large” means at least 10<sup>18</sup> operations or seconds. The budget check still uses the full estimate.</p>`;
 }
 
 function renderMemory(target, { rows, columns, bytes, copies, limit }) {
@@ -121,6 +125,14 @@ export function mountComplexity(host) {
       </section>
     </form>`;
   const form = host.querySelector("form");
+  const time = form.querySelector("[data-time]");
+  time.addEventListener("click", event => {
+    const key = event.target.closest("[data-growth]");
+    if (!key) return;
+    const row = time.querySelectorAll(".sim-row")[key.dataset.growth];
+    row.querySelector(".sim-examples-trigger").focus({ preventScroll: true });
+    row.scrollIntoView({ block: "center" });
+  });
   function positionExamples(panel) {
     const button = panel.previousElementSibling.getBoundingClientRect();
     const above = button.top > innerHeight - button.bottom;

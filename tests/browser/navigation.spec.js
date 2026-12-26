@@ -226,10 +226,21 @@ test("factorial examples open a branching tree and compare counts without enumer
 }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/#complexity");
-  await page.getByRole("button", { name: "Permutation search" }).click();
-  await expect(
-    page.locator(".sim-row").filter({ hasText: "O(n!)" }),
-  ).toContainText("3,628,800");
+  const preset = page.getByRole("button", { name: "Permutation search · O(n!)" });
+  await expect(preset).toBeInViewport();
+  const jump = page.getByRole("button", { name: "Jump to O(n!) estimate" });
+  await jump.click();
+  const factorial = page.locator(".sim-row").filter({ hasText: "O(n!)" });
+  await expect(factorial).toBeInViewport();
+  await expect(factorial.locator("button")).toBeFocused();
+  await expect(factorial.locator(":scope > div").nth(1)).toHaveText("Very large");
+  await expect(factorial.locator(":scope > div").last()).toHaveText(
+    /Very large\s*Over budget/,
+  );
+  await preset.click();
+  await expect(factorial).toContainText("3,628,800");
+  await expect(factorial).toContainText("Within budget");
+  await expect(factorial).not.toContainText("Very large");
   await page
     .getByRole("button", { name: "Examples for O(n!)", exact: true })
     .click();

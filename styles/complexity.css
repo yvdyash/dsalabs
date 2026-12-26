@@ -212,3 +212,32 @@
 }
 .sim-examples a:hover, .sim-examples a:focus-visible { background: #edf7f2; }
 .sim-examples span { color: var(--muted); white-space: nowrap; font-size: .75rem; }
+.sim-legend {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.sim-legend button {
+  padding: 6px 9px;
+  min-height: 34px;
+  font-size: .82rem;
+  background: #fff;
+  color: #182b2b;
+}
+.sim-legend button::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+  background: var(--curve);
+}
+.sim-row strong {
+  border-left: 3px solid var(--curve);
+  padding-left: 5px;
+}
+.sim-legend button:hover, .sim-legend button:focus-visible, .sim-row:focus-within {
+  background: #edf7f2;
+}

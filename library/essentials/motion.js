@@ -10,10 +10,14 @@ function travel(element, origin, lift = false) {
   const dx = origin.left - rect.left,
     dy = origin.top - rect.top;
   if (Math.abs(dx) + Math.abs(dy) < 1) return;
+  const scale = origin.width ? origin.width / rect.width : 1;
+  element.style.transformOrigin = "left center";
   element.animate(
     [
-      { transform: `translate(${dx}px, ${dy}px)` },
-      { transform: `translate(${dx / 2}px, ${dy / 2 - (lift ? 18 : 0)}px)` },
+      { transform: `translate(${dx}px, ${dy}px) scaleX(${scale})` },
+      {
+        transform: `translate(${dx / 2}px, ${dy / 2 - (lift ? 18 : 0)}px) scaleX(${(1 + scale) / 2})`,
+      },
       { transform: "translate(0, 0)" },
     ],
     { duration: 380, easing: "ease-in-out" },
@@ -30,6 +34,13 @@ export function renderLanes(host, html, id, previous, current) {
   );
   host.innerHTML = html;
   const after = cells(host);
+  if (current[1]?.captions) {
+    // Move a newly pushed value from its input slot, and shift surviving candidates.
+    current[1].items.forEach((index, slot) => {
+      const from = previous[1]?.items.indexOf(index) ?? -1;
+      travel(after[1][slot], from < 0 ? before[0][index] : before[1][from]);
+    });
+  }
   if (id.endsWith("-window")) {
     // Move the window outline independently of the values beneath it.
     const [left, right] = current[0].span;
@@ -103,7 +114,11 @@ export function renderLanes(host, html, id, previous, current) {
         before[index][old[label]]
       ) {
         const origin = before[index][old[label]];
-        travel(marker, { left: origin.left, top: origin.bottom });
+        travel(marker, {
+          left: origin.left,
+          top: origin.bottom,
+          width: origin.width,
+        });
       }
     }
   }

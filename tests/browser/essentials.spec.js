@@ -133,3 +133,31 @@ test("motion follows moving intervals and copies while the next button stays put
   }
   expect(errors).toEqual([]);
 });
+
+test("histogram shows the winning rectangle and window edits keep the last valid trace", async ({
+  page,
+}) => {
+  await page.goto("/#algorithms/histogram");
+  const lab = page.locator(".pattern-layout");
+  await lab.getByLabel("Values").fill("2 2 2");
+  await lab.getByRole("button", { name: "Apply" }).click();
+  await lab.locator(".progress").press("End");
+  await expect(lab.getByRole("status")).toContainText("3 × 2 = 6");
+  await expect(lab.locator(".candidate-bars i")).toBeVisible();
+  await page.goto("/#algorithms/window-maximum");
+  await lab.getByLabel("Window size k").fill("2");
+  await lab.getByRole("button", { name: "Apply" }).click();
+  await lab.locator(".progress").press("End");
+  await expect(lab.locator(".pattern-lane").last().locator("b")).toHaveText([
+    "3",
+    "3",
+    "-1",
+    "5",
+    "5",
+    "6",
+  ]);
+  await lab.getByLabel("Window size k").fill("8");
+  await lab.getByRole("button", { name: "Apply" }).click();
+  await expect(lab.getByRole("alert")).toContainText("Choose k");
+  await expect(lab.locator(".pattern-lane").last().locator("b")).toHaveCount(6);
+});
