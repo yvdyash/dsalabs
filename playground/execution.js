@@ -1,3 +1,4 @@
+import { isTree } from "../trees/model.js";
 import { runtime } from "../runtime/index.js?v=3";
 import { snapshot } from "./snapshot.js";
 import { capture } from "./capture.js";
@@ -32,7 +33,7 @@ export function execution(ui, replay) {
       timeout = setTimeout(() => job.abort(Error("Run timed out.")), ms);
     }
     try {
-      if (visualize) data = snapshot(stdin, context);
+      if (visualize || isTree(context?.algo)) data = snapshot(stdin, context);
       record = capture(data?.graph);
       status("Preparing " + language + "…");
       deadline(180000);

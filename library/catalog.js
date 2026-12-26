@@ -1,3 +1,4 @@
+import { treeNames } from "../trees/model.js";
 import { essentials } from "./essentials/index.js";
 import { catalog as graphs } from "../algorithms/index.js";
 import { lessons } from "../dp/lessons.js";
@@ -162,6 +163,23 @@ export const entries = [
     "O(2ⁿ)",
     "O(n)",
     "Count index subsets whose values add up to a target.",
+  ),
+  ...Object.entries(treeNames).map(([id, title]) =>
+    entry(
+      id,
+      title,
+      "O(n)",
+      "O(n)",
+      {
+        preorder: "Process parents before descendants.",
+        postorder: "Finish child branches before the parent.",
+        levelorder: "Visit a tree in waves with a queue.",
+        depths: "Find the parent and distance from a chosen root.",
+        subtrees: "Count every rooted subtree using tree DP.",
+        diameter: "Join two downward paths to find the longest route.",
+      }[id],
+      "#trees/visualizer/" + id,
+    ),
   ),
   ...Object.entries(graphCosts).map(([id, [time, space, goal]]) =>
     entry(

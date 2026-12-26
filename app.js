@@ -1,14 +1,16 @@
+import { guide as treeGuide } from "./trees/guide.js";
+import { mountTrees } from "./trees/view.js";
 import {
   graphRoutes,
   mountSiteMenu,
   parseRoute,
   updateGraphNavigation,
-} from "./ui/graph-navigation.js?v=14";
+} from "./ui/graph-navigation.js?v=15";
 import { fillIcons } from "./ui/icons.js";
 import { visualizer } from "./ui/visualizer.js?v=4";
-import { playground } from "./playground/index.js?v=10";
+import { playground } from "./playground/index.js?v=11";
 import { warmAfterPaint } from "./runtime/index.js?v=3";
-import { mountLearningPages } from "./ui/learning-pages.js?v=15";
+import { mountLearningPages } from "./ui/learning-pages.js?v=16";
 
 import { mountDp } from "./dp/index.js?v=13";
 import { mathWorkbench } from "./math/index.js?v=12";
@@ -23,7 +25,11 @@ const homePreview = mountLearningPages();
 mountSiteMenu();
 fillIcons();
 const visual = visualizer();
-const editor = playground(el("codeView"), visual.get);
+treeGuide(el("treesGuide"));
+const trees = mountTrees(el("treeView"));
+const editor = playground(el("codeView"), () =>
+  location.hash.startsWith("#trees/") ? trees.get() : visual.get(),
+);
 const math = mathWorkbench(el("mathView"));
 const dp = mountDp(el("dpView"));
 const library = mountLibrary(el("algorithmsView"));
@@ -38,6 +44,8 @@ const pages = {
   math: ["mathView", "Math Concepts"],
   home: ["homeView", "Learn algorithms visually"],
   about: ["aboutView", "About DSA Labs"],
+  trees: ["treesGuide", "Trees guide"],
+  treeVisualizer: ["treeView", "Tree Visualizer"],
   graphs: ["guideView", "Graphs guide"],
   visualizer: ["graphView", "Graph Visualizer"],
   playground: ["codeView", "Playground"],
@@ -51,8 +59,13 @@ function route() {
     document.querySelector(".pattern-practice :popover-open")?.hidePopover();
   const hash = location.hash;
   const [page, example, fromGraphs, practice = true] = parseRoute(hash);
-  if (previous === "visualizer" && page === "playground" && fromGraphs)
+  if (page === "playground" && fromGraphs === "trees")
+    graphReturnHash = "#trees/visualizer/" + trees.get().algo;
+  if (page === "playground" && fromGraphs === true && previous !== "visualizer")
+    graphReturnHash = graphRoutes.visualizer;
+  if (previous === "visualizer" && page === "playground" && fromGraphs === true)
     graphReturnHash = previousHash;
+  if (page !== "treeVisualizer") trees.pause();
   if (previous === "playground" && page !== previous) editor.leave();
   if (page !== "visualizer") visual.pause();
   if (page !== "home") homePreview.pause();
@@ -79,6 +92,8 @@ function route() {
       graphReturnHash,
       new URLSearchParams(hash.split("?")[1]),
     );
+  if (page === "treeVisualizer")
+    trees.show(example, hash.startsWith("#trees/visualizer/example/"));
   if (page === "visualizer") {
     const returning =
       previousHash === graphRoutes.graphPlayground && hash === graphReturnHash;

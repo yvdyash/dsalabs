@@ -1,5 +1,15 @@
 // Plain-language definitions stay available without leaving the current example.
 export const concepts = {
+  rooted: [
+    "Rooted tree",
+    "A tree is connected and has no cycles. Choose one vertex as the root. Each other vertex has one parent on its route to the root. Following children downward from a vertex gives its subtree, including the vertex itself.",
+    "Explore the guide",
+    "#trees",
+  ],
+  height: [
+    "Depth and height",
+    "Depth counts edges up to the root. Height counts the longest downward route to a leaf. In a chain 1 → 2 → 3 rooted at 1, vertex 3 has depth 2 and height 0.",
+  ],
   monotonic: [
     "Monotonic order",
     "A sequence is monotonic when it moves in only one direction. The values 8, 5, 5, 2 never increase. For strictly decreasing order, ties must also go. Store positions so you can recover each value and its distance from the current item.",

@@ -48,7 +48,7 @@ export function mountGuides(host) {
     .querySelector("#dpDrawerTopics")
     .insertAdjacentHTML(
       "beforeend",
-      '<a href="#algorithms/kadane">Maximum subarray sum</a><a href="#math/games">Subtraction games</a><a href="#algorithms/tsp">Travelling salesman</a>',
+      '<a href="#algorithms/kadane">Maximum subarray sum</a><a href="#math/games">Subtraction games</a><a href="#algorithms/tsp">Travelling salesman</a><a href="#trees/visualizer/subtrees">Subtree sizes</a><a href="#trees/visualizer/diameter">Tree diameter</a>',
     );
   document
     .querySelector("#mathDrawerTopics")

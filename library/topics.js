@@ -55,7 +55,7 @@ export const topics = {
       [
         "Walk through sorted arrangements",
         "Move from one ordering to its immediate successor.",
-        ["next-permutation","permutations"],
+        ["next-permutation", "permutations"],
       ],
       [
         "Build sorted order",
@@ -82,7 +82,14 @@ export const topics = {
       [
         "Factorial search and backtracking",
         "Start with all possible orders, then constrain the choices or minimize their cost. Compare n! orders with computing a single number.",
-        ["permutations","next-permutation","assignment","n-queens","tsp","factorial"],
+        [
+          "permutations",
+          "next-permutation",
+          "assignment",
+          "n-queens",
+          "tsp",
+          "factorial",
+        ],
       ],
       [
         "From calls to saved results",
@@ -104,6 +111,26 @@ export const topics = {
         "A best ending sum needs just one previous state. In a game, a winning state depends on which losing states you can reach.",
         ["kadane", "games", "tsp"],
       ],
+      [
+        "Tree DP",
+        "Combine one result per child after every branch has returned.",
+        ["subtrees", "diameter"],
+      ],
+    ],
+  },
+  trees: {
+    label: "Trees",
+    groups: [
+      [
+        "Traversal orders",
+        "Compare when each vertex appears.",
+        ["preorder", "postorder", "levelorder"],
+      ],
+      [
+        "Rooted trees",
+        "Follow a parent link or combine children.",
+        ["depths", "subtrees", "diameter"],
+      ],
     ],
   },
   graphs: {
@@ -117,7 +144,12 @@ export const topics = {
       [
         "Distances and networks",
         "Compare edge costs, path costs and the cost of connecting a whole network.",
-        ["zeroone", "dijkstra", "floyd", "kruskal","tsp"],
+        ["zeroone", "dijkstra", "floyd", "kruskal", "tsp"],
+      ],
+      [
+        "When the graph is a tree",
+        "Use unique paths to assign parents and process each branch.",
+        ["depths", "preorder", "postorder", "levelorder"],
       ],
     ],
   },

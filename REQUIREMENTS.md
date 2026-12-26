@@ -1,6 +1,6 @@
 # DSA Labs · Product requirements
 
-**Current scope** DSA Labs includes Arrays, Searching and sorting, Recursion and enumeration, Graphs, Math Concepts, Dynamic Programming, the Algorithms directory, Complexity Simulator and Playground. The graph-specific requirements below describe one learning path. Future lessons are called out separately. See the [technical design](TECHNICAL_DESIGN.md) for the implementation.
+**Current scope** DSA Labs includes Arrays, Searching and sorting, Recursion and enumeration, Graphs, Trees, Math Concepts, Dynamic Programming, the Algorithms directory, Complexity Simulator and Playground. The graph-specific requirements below describe one learning path. Future lessons are called out separately. See the [technical design](TECHNICAL_DESIGN.md) for the implementation.
 
 The [Contest Math Workbench design](CONTEST_MATH_WORKBENCH.md) covers the two shipped Math Concepts lessons and the planned tools.
 
@@ -21,12 +21,13 @@ flowchart LR
     Home --> Catalog["Algorithms"] --> Lesson["Lesson or visualizer"]
     Search --> Check["Reasoning check and practice"]
     Lesson --> Check
+    Home --> TreeGuide["Trees guide"] --> TreeLab["Tree Visualizer"] --> Playground
     Home --> Guide["Graphs guide"]
     Guide --> Visualizer["Graph Visualizer"]
     Visualizer -->|"Read editorial"| Editorial["Editorial dialog"]
     Visualizer -->|"Open Playground"| Playground["Playground"]
     Home -->|"Direct navigation"| Playground
-    Playground -->|"Run & Visualize on a graph starter"| Replay["Replay dialog"]
+    Playground -->|"Run & Visualize on a graph or tree starter"| Replay["Replay dialog"]
 ```
 
 1. From the Graphs guide, open Graph Visualizer to see an editable example at the top and its rendered graph directly below. Default to an undirected, unweighted, 1-based graph and DFS from vertex 1. Initial playback is paused at the start so a beginner can inspect the input.
@@ -92,6 +93,12 @@ Use these preset edges in the listed order. A pair denotes endpoints and a tripl
 
 Loading a preset applies its graph and settings together. For an incompatible algorithm selection, keep the graph visible, explain the failed precondition and offer **Load example and play**. For a compatible selection, preserve the input, layout and valid parameters. Sources default to the smallest vertex, optional targets to “All reachable”, and invalidated choices revert to those defaults.
 
+### Tree input and visualization
+
+From **Trees**, open the guide or go directly to `#trees/visualizer`. Begin with seven vertices and six undirected, unweighted edges. Offer a balanced tree, chain, star, uneven branches and a singleton. Accept 1–30 vertices, labels starting at 0 or 1 and a separate root selector. Reject disconnected input, cycles, repeated edges and self-loops without replacing the last valid drawing. Disable playback and code transfer while edits are pending.
+
+Changing the root must rearrange the diagram and recompute the trace on the same edges. Show preorder, postorder, level order, parents and depths, subtree sizes and diameter. Provide stepping, speed, zoom, a clickable transcript, execution state, reasoning checks, a worked editorial, an external contest connection and two practice problems per algorithm. The Playground receives the edge list followed by the root. Run and replay each example in all three languages.
+
 ## 4. Algorithm catalog and trace specification
 
 Group DFS, BFS, components and bipartite check under Traversal, topological sort under Ordering, Dijkstra, 0–1 BFS and Floyd–Warshall under Shortest paths, and Kruskal under Spanning trees. Show the familiar algorithm names in the selector.
@@ -129,7 +136,7 @@ Each editorial must cover the question answered, accepted graph types, parameter
 
 Open a dedicated view with an original split-pane layout. Desktop shows problem notes and input on the left, editable code on the right, and output beneath. Mobile uses Code, Input and Output tabs. Back to visualizer restores the graph, parameters, camera and paused step. Opening Playground must never start a compilation.
 
-- Provide complete C++17, Java 17 and Python 3 reference programs for every catalog algorithm. Default to C++ on first use and remember the last selected language locally. Java entry class is Main. Programs read standard input and print a deterministic result. Preload the current graph and parameter values.
+- Provide complete C++17, Java 17 and Python 3 reference programs for every graph and tree algorithm. Default to C++ on first use and remember the last selected language locally. Java entry class is Main. Programs read standard input and print a deterministic result. Preload the current graph and parameter values.
 - Standard input uses the graph editor format followed by one parameter line containing source and, when selected, target. Omit that line for algorithms without parameters. Generate explicit direction, weight mode and label-base constants in the starter code and display these settings beside stdin. Include the exact input/output contract and an example in the notes.
 - Reference stdout uses labeled lines. Traversals print discovery order, BFS and weighted shortest paths print distances in ascending vertex order (INF for unreachable), and target mode prints the requested path or Unreachable plus hops or cost when applicable. Early-stop target runs omit incomplete distance tables. Components print one group per line in discovery order. Kahn prints order and completion status. Kruskal prints chosen edge rows in acceptance order and total cost. Keep formatting identical across languages.
 - Keep code and stdin drafts per language and starter input for the session. Opening Playground from the visualizer carries over the latest applied graph and parameters. Confirm before resetting a starter and its input. The main Graphs page retains its reference playback. The Playground owns the replay produced by the edited program.
@@ -178,7 +185,7 @@ Provide a visible **Back to code** action and Escape support. Keep keyboard focu
 
 | Subject | Start here | Build toward |
 |---|---|---|
-| Trees | Root an undirected tree. Trace parent, depth, preorder, postorder, and subtree sizes. | Diameter, ancestor queries with binary lifting, then subtree DP once the learner understands postorder. |
+| Trees | Root an undirected tree. Trace parent, depth, preorder, postorder, and subtree sizes. | Diameter and subtree sizes are available. Extend to lowest common ancestors, binary lifting and path queries. |
 | Sequences & Lists | Build on the existing array lessons on prefix sums, two pointers and sliding windows. Extend them to strings. | Singly linked list pointer changes, stack and monotonic stack, FIFO queue, deque, and binary heap operations behind a priority queue. |
 | Dynamic Programming | Factorial, Fibonacci, Climbing Stairs and Frog 1 already include code for recursion, memoization and tabulation. | Extend to grid paths, knapsack, coin change and subsequences. See the [DP roadmap](#11-dynamic-programming). |
 

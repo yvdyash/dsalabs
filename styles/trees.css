@@ -1,0 +1,88 @@
+#treesGuide a:not(.learn-action),
+#treeView article a {
+  color: var(--accent);
+  font-weight: 600;
+}
+#treesGuide .root-caption {
+  padding: 10px 14px;
+  background: #edf7f2;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+#treesGuide .canvas {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  align-self: center;
+}
+#treesGuide label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+#treeView .algorithm-picker label:last-of-type {
+  width: 90px;
+}
+#treeView textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font: 0.9rem/1.35 var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+  background: #f5f8f6;
+}
+#treeView form label {
+  display: grid;
+  gap: 6px;
+}
+#treeView form p,
+#treeSummary {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+#treeView form p {
+  margin-top: 12px;
+}
+#treeView .study-start {
+  margin: 0;
+}
+#treeView .input-bottom,
+#treeView .panel-heading,
+#treeView .workspace-head {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#treeView [role="alert"] {
+  color: #923f18;
+}
+#treeView .graph-svg {
+  height: clamp(320px, 44vh, 520px);
+}
+.tree-transcript {
+  margin: 16px 0;
+}
+.tree-transcript summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+.tree-transcript ol {
+  max-height: 270px;
+  overflow: auto;
+  padding-left: 30px;
+}
+.tree-transcript button {
+  text-align: left;
+  white-space: normal;
+  background: none;
+  border: none;
+  font-weight: 400;
+  line-height: 1.5;
+  height: auto;
+}
+.tree-transcript button:hover {
+  background: #e0f1e9;
+}

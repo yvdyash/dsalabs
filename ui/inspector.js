@@ -1,5 +1,5 @@
 import { distanceTable } from "./distance-table.js";
-function field(title, values) {
+export function field(title, values) {
   const area = document.createElement("div");
   area.className = "state-box";
   const label = document.createElement("span");

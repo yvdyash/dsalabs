@@ -7,12 +7,13 @@
 | Home and navigation | Interactive BFS preview, links to learning modules, About page, navigation drawer, topic breadcrumbs, and hash links to individual lessons and examples. |
 | Learning aids | Shared definitions and retryable questions across the catalog, plus worked pseudocode for the introductory simulations. |
 | Dynamic Programming | All four lessons show recursion, memoization and tabulation in code. Fibonacci and Stairs animate all three. Factorial animates recursion and tabulation. Frog 1 animates memoization and tabulation. The code dialog highlights the memoization additions. Stairs and Frog 1 also have route and table animations. |
+| Trees | Interactive rooting guide, five tree presets, six algorithm traces, step transcripts, editorials, CSES links and two practice cases per algorithm. |
 | Graphs guide | Directed and undirected graphs, weights, paths, cycles, DAGs, edge lists, and adjacency lists. Nine practice cards link to CSES or LeetCode and provide a suggested approach and a runnable visual example. |
 | Graph input | Nine presets and a custom edge-list editor with line numbers. Choose directed or undirected edges, weighted or unweighted input, and 0- or 1-based vertex labels. Apply or discard edits, collapse the panel, and load a compatible example when the selected algorithm rejects the current graph. |
 | Graph visualization | Nine algorithms, a source and optional target for the four single-source searches, edge weights and direction arrows, node and edge highlighting, zoom, drag-to-pan, fit-to-view, an execution-state inspector, and a step transcript. Playback supports play/pause, previous/next, restart, timeline scrubbing, and four speeds from 0.5× to 4×. |
 | Editorials and practice | Each graph algorithm has an editorial with its invariant, reasoning, complexity, worked example, and common contest pitfalls. Open an example or jump to a decision in the visualizer. The **Break the claim** exercise lets the learner change one edge weight and replay a counterexample to stopping Dijkstra at first discovery. |
-| Code Playground | Editable C++17, Java 17, and Python 3 source, editable standard input, standard output, error output, and run status. Browse graph, DP, algorithm and modular arithmetic starters, carry the applied graph and its parameters over from the visualizer, reset the current starter, open a local source file, resume a local draft, or cancel a run. Mobile layouts expose Code, Input, and Output tabs. |
-| Code replay | **Run & Visualize** captures trace events emitted by graph starters and replays them in a dialog. Reopen the last replay, view its transcript and output, and compare the recorded decisions with the reference trace to find the first difference. |
+| Code Playground | Editable C++17, Java 17, and Python 3 source, editable standard input, standard output, error output, and run status. Browse graph, tree, DP, algorithm and modular arithmetic starters, carry the applied graph and its parameters over from the visualizer, reset the current starter, open a local source file, resume a local draft, or cancel a run. Mobile layouts expose Code, Input, and Output tabs. |
+| Code replay | **Run & Visualize** captures trace events emitted by graph and tree starters and replays them in a dialog. Reopen the last replay, view its transcript and output, and compare the recorded decisions with the reference trace to find the first difference. |
 | Modular Arithmetic | Formula guide, worked example on counting pairs, custom linear congruences and presets, interactive multiplication map, solution and inverse results, and step-by-step Extended Euclid and Fermat traces. Three Playground examples cover a contest prime, a composite modulus, and a case without an inverse. |
 | Game Theory | Play a subtraction game against the computer with a configurable pile and move set. View the move history and step through the dynamic-programming table to see which positions are winning and which moves lead to losing positions. |
 
@@ -70,7 +71,7 @@ The permutation, assignment and travelling salesman traces share a swap-and-rest
 | Floyd–Warshall | Intermediate vertices and updates to the all-pairs distance matrix. |
 | Kruskal | Weight-sorted edges, disjoint-set merges, cycle skips, and spanning tree or forest weight. |
 
-The roadmap covers Trees, additional sequence structures and further DP topics such as grid paths, knapsack and coin change. The [Contest Math Workbench roadmap](CONTEST_MATH_WORKBENCH.md) also describes prime sieves and factorization, the Chinese remainder theorem, and combinatorics. Math Concepts currently exposes Modular Arithmetic and Game Theory.
+The roadmap covers advanced tree queries, additional sequence structures and further DP topics such as grid paths, knapsack and coin change. The [Contest Math Workbench roadmap](CONTEST_MATH_WORKBENCH.md) also describes prime sieves and factorization, the Chinese remainder theorem, and combinatorics. Math Concepts currently exposes Modular Arithmetic and Game Theory.
 
 ## 2. Frontend-only architecture
 
@@ -97,6 +98,8 @@ flowchart TD
         Lessons --> Study["Definitions, checks and practice"]
         Stage --> Study
         Math --> Study
+        Router --> Tree["Tree input and root"] --> TreeTrace["Tree traversal and aggregation"] --> Stage
+        Tree -->|"Edges and root"| Editor
         Router --> Input
         Router --> Math
         Router --> Editor
@@ -133,6 +136,12 @@ The UI uses native textareas, selects, buttons, dialogs, range sliders, browser 
 
 Reference traces run on the main thread and hold their snapshots in memory. The small graph limits are part of that design, especially when Floyd–Warshall frames carry a distance matrix. This path uses the site's static JavaScript and works independently of the language toolchains.
 
+### Trees
+
+`trees/model.js` reuses the edge-list parser with direction and weights disabled. Connectivity plus exactly n − 1 edges proves the input is a tree. Enforce both conditions before traversing with only a parent check. The chosen root determines a depth-based layout. Leaves follow adjacency order, and every parent is centered between its outermost children. The shared SVG stage and camera use this layout for both reference playback and recorded runs.
+
+`trees/trace.js` emits immutable snapshots of a call stack or queue. Preorder records entry, postorder records return and level order records removal from the queue. Parent and depth flow down the tree. Size and height flow back up. The diameter animation highlights a longest path using edge IDs, while the language starters keep only the two longest child lengths at each vertex. The O(n) bounds describe the starters. Copying frames for rewind is additional work.
+
 ## 4. Live code editing and browser execution
 
 The Playground assembles a standalone starter from an algorithm implementation, language-specific entry point and I/O helpers, and graph settings. It fills stdin with the graph and, where applicable, a final line containing the source and optional target. The starter library gives each graph algorithm its own fixture and includes the three modular inverse examples. Reset restores the selected starter and its initial input. Local source files use the browser File API, accept `.cpp`, `.cc`, `.cxx`, `.java`, or `.py`, and are limited to 512 KiB.
@@ -147,7 +156,7 @@ Clicking **Run** passes the current source and stdin to the selected language ad
 
 The runtime loader imports adapters on demand. On a typical first visit, the app schedules C++ preloading after paint, and selecting a language can warm its adapter. Warming is skipped when the browser reports Data Saver. Runs use an `AbortController`, start with a three-minute setup deadline, and switch to a 15-second deadline when the adapter reports that the program is running. Cancellation and deadlines terminate the worker. Output is bounded at roughly 512 KB, with limits enforced at the worker or Playground layer depending on the adapter and stream.
 
-## 5. How edited code becomes a graph replay
+## 5. How edited code becomes a graph or tree replay
 
 ```mermaid
 flowchart TD
@@ -166,11 +175,11 @@ flowchart TD
     Compare -->|"First difference or match"| Replay
 ```
 
-1. **Run & Visualize** parses the current stdin with the starter's graph settings, validates source and target, and computes a reference trace for that exact input.
+1. **Run & Visualize** parses the current stdin with the starter's graph settings, validates the source and target or the tree root, and computes a reference trace for that exact input.
 2. Instrumented starter code writes newline-delimited stdout records beginning with `@trace ` followed by JSON. Each record includes an event kind and message, with an optional vertex and input-order edge ID. The capture layer handles lines split across worker messages, separates trace records from ordinary stdout, and retains up to 4,000 replay frames.
 3. While the program runs, the dialog shows status. After it finishes, the shared graph stage and player replay the captured events. The comparison aligns supported decisions by kind, vertex, and edge, then seeks to the first difference. It also displays the reference result and the program's stdout.
 
-Run & Visualize is available in graph starter contexts. Imported local files and math examples use **Run**. The replay observes events the program explicitly emits. Decision comparison is a teaching aid whose result depends on the instrumentation and event ordering.
+Run & Visualize is available in graph and tree starter contexts. Imported local files and math examples use **Run**. The replay observes events the program explicitly emits. Decision comparison is a teaching aid whose result depends on the instrumentation and event ordering.
 
 ## 6. Math engine
 

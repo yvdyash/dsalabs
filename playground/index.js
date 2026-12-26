@@ -1,3 +1,4 @@
+import { treeNames, isTree } from "../trees/model.js";
 import {
   dpCodeApproach,
   dpLanguages,
@@ -103,17 +104,32 @@ export function playground(host, current) {
       draft.returnHash ??
       (draft.title
         ? "#math/modular"
-        : (graphReturnHash ?? graphRoutes.visualizer));
-    const title = context ? catalog[context.algo][0] : draft.title;
+        : graphReturnHash?.startsWith("#graphs/")
+          ? graphReturnHash
+          : graphRoutes.visualizer);
+    const tree = isTree(context?.algo);
+    if (tree) {
+      back.textContent = "Back to Tree Visualizer";
+      back.href = graphReturnHash?.startsWith("#trees/")
+        ? graphReturnHash
+        : "#trees/visualizer/" + context.algo;
+    }
+    const title = tree
+      ? treeNames[context.algo]
+      : context
+        ? catalog[context.algo][0]
+        : draft.title;
     el("pgAlgorithm").textContent = draft.approach
       ? `${title} · ${draft.approach}`
       : (title ?? "Local source file");
-    el("pgFormat").textContent = context
-      ? `${context.graph.directed ? "Directed" : "Undirected"} · ${context.graph.weighted ? "weighted" : "unweighted"} · ${context.graph.base}-based. Enter the graph edge list${hasSource(context.algo) ? ", then the source and optional target on the final line." : "."}`
-      : (draft.format ??
-        (lang.value === "java"
-          ? "Enter any standard input your program expects. Name the Java entry class Main."
-          : "Enter any standard input your program expects."));
+    el("pgFormat").textContent = tree
+      ? `Tree · ${context.graph.base}-based. Enter n and n − 1, then n − 1 undirected edges, then the root on its own line. Use 1–30 vertices.`
+      : context
+        ? `${context.graph.directed ? "Directed" : "Undirected"} · ${context.graph.weighted ? "weighted" : "unweighted"} · ${context.graph.base}-based. Enter the graph edge list${hasSource(context.algo) ? ", then the source and optional target on the final line." : "."}`
+        : (draft.format ??
+          (lang.value === "java"
+            ? "Enter any standard input your program expects. Name the Java entry class Main."
+            : "Enter any standard input your program expects."));
     enable();
   }
 

@@ -20,7 +20,7 @@ export function mountLearningPages() {
     </section>
     <section class="learning-section"><h2>On the roadmap</h2>
       <div class="topic-grid">
-        <article class="learn-card"><h3>Trees</h3><p>Root a tree, trace its traversals, and see how information moves between parents and children.</p></article>
+        <article class="learn-card"><h3>More tree algorithms</h3><p>Build on rooted trees with lowest common ancestors, binary lifting and path queries.</p></article>
         <article class="learn-card"><h3>More sequences &amp; lists</h3><p>Explore strings, linked lists, stacks, queues, deques, and priority queues.</p></article>
         <article class="learn-card"><h3>More Dynamic Programming lessons</h3><p>Count grid paths, investigate the order of updates in knapsack, and compare coin change problems.</p></article>
       </div>

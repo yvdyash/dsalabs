@@ -1,6 +1,8 @@
+import {treeNames} from "../trees/model.js";
 // Assemble an ordinary, standalone program from the selected algorithm and its I/O helpers.
 const extensions = { cpp: "cpp", java: "java", python: "py" };
 const algorithms = new Set([
+  ...Object.keys(treeNames),
   "dfs",
   "bfs",
   "components",

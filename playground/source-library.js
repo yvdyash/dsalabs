@@ -1,3 +1,9 @@
+import {
+  treeNames,
+  isTree,
+  parseTree,
+  presets as treePresets,
+} from "../trees/model.js";
 import { essentials } from "../library/essentials/index.js";
 import { dpLanguages } from "../dp/examples.js";
 import { lessons } from "../dp/lessons.js?v=2";
@@ -23,6 +29,13 @@ export function starterFilename(language, algorithm) {
 }
 
 export function starterContext(algo) {
+  if (isTree(algo))
+    return {
+      algo,
+      graph: parseTree(treePresets.balanced[1]),
+      source: 1,
+      target: null,
+    };
   const preset = presets[catalog[algo][3]];
   return {
     algo,
@@ -58,12 +71,21 @@ export function showLibrary(dialog, language, choose) {
   ]);
   for (const [id, name, category, file] of [
     ...graphEntries,
+    ...Object.entries(treeNames).map(([id, name]) => [
+      id,
+      name,
+      "Trees",
+      starterFilename(language, id),
+    ]),
     ...mathEntries,
     ...dpEntries,
     ...Object.entries(essentials).map(([id, lesson]) => [
       "pattern-" + id,
       lesson.title,
-      lesson.category ?? (lesson.time.includes("!") ? "Factorial search and backtracking" : "Arrays and searching"),
+      lesson.category ??
+        (lesson.time.includes("!")
+          ? "Factorial search and backtracking"
+          : "Arrays and searching"),
       dpLanguages[language].filename,
     ]),
   ]) {

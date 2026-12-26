@@ -1,3 +1,4 @@
+import { treeLayout } from "../trees/model.js";
 import { attachCamera } from "./camera.js";
 import { edgeMarkup } from "./edge.js";
 import { positions } from "../graph/layout.js";
@@ -5,8 +6,9 @@ import { icon } from "./icons.js";
 let serial = 0;
 export function stage(host, graph, { interactive = true } = {}) {
   const key = "arrow" + serial++;
-  const layout = positions(graph);
-  host.innerHTML = `<svg class="graph-svg" role="img" aria-label="Graph drawing" preserveAspectRatio="xMidYMid meet"></svg><span class="stage-meta">${graph.n} vertices · ${graph.edges.length} edges</span>${interactive ? `<div class="zoom"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button aria-label="Fit graph">${icon("fit")}</button></div>` : ""}`;
+  const layout =
+    graph.root == null ? positions(graph) : treeLayout(graph, graph.root);
+  host.innerHTML = `<svg class="graph-svg" role="img" aria-label="${graph.root == null ? "Graph drawing" : "Tree rooted at " + graph.root}" preserveAspectRatio="xMidYMid meet"></svg><span class="stage-meta">${graph.n} ${graph.n === 1 ? "vertex" : "vertices"} · ${graph.edges.length} ${graph.edges.length === 1 ? "edge" : "edges"}</span>${interactive ? `<div class="zoom"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button aria-label="Fit ${graph.root == null ? "graph" : "tree"}">${icon("fit")}</button></div>` : ""}`;
   const svg = host.querySelector("svg");
   if (interactive) attachCamera(host, svg, layout);
   else {
@@ -29,7 +31,7 @@ export function stage(host, graph, { interactive = true } = {}) {
             : seen
               ? "#d8ecdc"
               : "#fff";
-      return `<g transform="translate(${x} ${y})"><title>Vertex ${v}${group == null ? "" : ", group " + group}</title>${active ? '<circle r="24" fill="none" stroke="#83ad71" stroke-width="1.8"/>' : ""}<circle r="18" fill="${fill}" stroke="#315e4d" stroke-width="2"/><text text-anchor="middle" dy=".34em" fill="${finished && !active ? "white" : "#163c2e"}" font-size="16" font-weight="650" font-family="monospace">${v}</text>${finished ? '<text x="13" y="-13" fill="#063c2f" font-size="14">✓</text>' : ""}</g>`;
+      return `<g transform="translate(${x} ${y})"><title>Vertex ${v}${group == null ? "" : ", group " + group}</title>${active ? '<circle r="24" fill="none" stroke="#83ad71" stroke-width="1.8"/>' : ""}<circle r="18" fill="${fill}" stroke="#315e4d" stroke-width="2"/><text text-anchor="middle" dy=".34em" fill="${finished && !active ? "white" : "#163c2e"}" font-size="16" font-weight="650" font-family="monospace">${v}</text>${graph.root != null && frame.values?.[v] != null ? `<text y="37" text-anchor="middle" font-size="14" font-weight="700" stroke="#f1f6f1" stroke-width="4" paint-order="stroke" fill="#086354">${frame.values[v]}</text>` : ""}${finished ? '<text x="13" y="-13" fill="#063c2f" font-size="14">✓</text>' : ""}</g>`;
     });
     svg.innerHTML =
       `<defs><marker id="${key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="m0 0 10 5-10 5z" fill="#45795e"/></marker></defs>` +

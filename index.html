@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="./styles/complexity.css?v=3" />
     <link rel="stylesheet" href="./styles/library.css?v=3" />
     <link rel="stylesheet" href="./styles/learning-aids.css" />
+    <link rel="stylesheet" href="./styles/trees.css" />
     <link rel="stylesheet" href="./styles/patterns.css?v=3" />
   </head>
   <body>
@@ -58,6 +59,8 @@
         <a href="#graphs/visualizer" data-page="visualizer">Graph Visualizer</a>
       </nav>
     </div>
+    <main id="treesGuide" hidden></main>
+    <main id="treeView" hidden></main>
     <main id="homeView"></main>
     <main id="mathView" hidden></main>
     <main id="topicView" hidden></main>
@@ -116,6 +119,11 @@
             <a class="learn-action" href="#graphs">Read the Graphs guide</a>
           </article>
           <article class="learn-card">
+            <h3>Trees</h3>
+            <p>Change the root, compare traversal orders and combine branches to compute subtree sizes and diameter. Run the examples in Playground.</p>
+            <a class="learn-action" href="#trees">Read the Trees guide</a>
+          </article>
+          <article class="learn-card">
             <h3>Math Concepts</h3>
             <p>
               Explore why modular division needs an inverse, then play a
@@ -147,7 +155,7 @@
             <p>
               Edit and run C++, Java, or Python in your browser. Start with a
               lesson example or open a local source file. Replay trace events
-              from supported graph programs.
+              from supported graph and tree programs.
             </p>
             <a class="learn-action" href="#playground">Open the Playground</a>
           </article>
@@ -333,6 +341,6 @@
         hidden
       ></div>
     </dialog>
-    <script type="module" src="./app.js?v=41"></script>
+    <script type="module" src="./app.js?v=42"></script>
   </body>
 </html>

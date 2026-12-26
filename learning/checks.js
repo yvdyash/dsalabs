@@ -1,5 +1,53 @@
 // Each question uses its own example so it still makes sense after an input edit.
 export const checks = {
+  preorder: [
+    "rooted stack",
+    0,
+    "Root 1 has children 2 and 3 in that order. Vertex 2 has child 4. What comes immediately after 2 in preorder?",
+    "4",
+    "3",
+    "Preorder finishes the entire branch at 2 before entering its sibling 3.",
+  ],
+  postorder: [
+    "rooted recurse",
+    1,
+    "What must be the final vertex in postorder on a nonempty rooted tree?",
+    "A leaf in the deepest level",
+    "The root",
+    "Every other vertex belongs to one of the root’s child subtrees, which must finish first. A singleton is its own root.",
+  ],
+  levelorder: [
+    "rooted queue",
+    0,
+    "After taking 2 from the queue [2, 3], where do its children go?",
+    "Behind 3",
+    "Ahead of 3",
+    "Vertex 3 is still waiting at the current level. Appending children preserves distance order.",
+  ],
+  depths: [
+    "rooted height",
+    1,
+    "On the path 1–2–3, change the root from 1 to 2. What is the new depth of 3?",
+    "2",
+    "1",
+    "The only edge on the new route is 2–3. Labels do not determine depth.",
+  ],
+  subtrees: [
+    "rooted dp",
+    0,
+    "A vertex has two child subtrees of sizes 3 and 5. What is its own subtree size?",
+    "9",
+    "8",
+    "The child subtrees have no overlap. Add 3 and 5, then count the current vertex once.",
+  ],
+  diameter: [
+    "rooted height",
+    1,
+    "What is the diameter of a star with six leaves?",
+    "6 edges",
+    "2 edges",
+    "A longest simple path joins two leaves through the center. Visiting a third leaf would require revisiting the center.",
+  ],
   "next-greater": [
     "index stack monotonic",
     1,
